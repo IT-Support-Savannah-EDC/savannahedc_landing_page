@@ -87,8 +87,8 @@ document.addEventListener("DOMContentLoaded", () => {
                         <div class="absolute top-full left-0 mt-1 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 delay-150 group-hover:delay-0 transform translate-y-2 group-hover:translate-y-0 z-50 before:absolute before:-top-4 before:left-0 before:w-full before:h-4 before:content-['']">
                             <div class="p-1.5 space-y-0.5 bg-white dark:bg-slate-900 rounded-2xl relative z-10 overflow-hidden">
                                 <a href="who-we-are.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'who-we-are.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Who We Are</a>
-                                <a href="management-team.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'management-team.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Management Team</a>
-                                <a href="directors.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'directors.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Directors</a>
+                                <a href="directors.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'directors.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Our Directors</a>
+                                <a href="management-team.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'management-team.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Our Management Team</a>
                             </div>
                         </div>
                     </div>
@@ -186,7 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const globalFooterHTML = `
         <footer class="bg-white dark:bg-slate-950 text-slate-500 dark:text-slate-400 py-6 px-4 text-center text-xs border-t border-slate-200 dark:border-slate-900 transition-colors mt-auto relative z-10">
             <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-                <p>Bauchi Road adjacent Ministry of Works, Gombe, Gombe State, Nigeria.</p>
+                <p>Bauchi Road Adjacent Ministry of Works, Gombe, Gombe State, Nigeria.</p>
                 <p>&copy; 2026 Savannah Electricity Distribution Company Ltd.</p>
             </div>
         </footer>
