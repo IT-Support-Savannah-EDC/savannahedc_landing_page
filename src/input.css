@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        font-family: "Montserrat", system-ui, -apple-system, sans-serif;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-slate-50 text-slate-800 dark:bg-[#060F1E] dark:text-slate-100 antialiased selection:bg-[#004DC2] selection:text-white;
+    }
+}
+
+@layer components {
+
+    /* Android-friendly 48px touch inputs (16px font prevents mobile auto-zoom) */
+    .sedc-input {
+        @apply w-full min-h-[48px] px-4 py-3 rounded-xl text-base md:text-sm bg-white dark:bg-[#0A1931]/90 text-[#0A1931] dark:text-white placeholder-slate-400 dark:placeholder-slate-500 border border-slate-300 dark:border-white/15 focus:outline-none focus:ring-2 focus:ring-[#004DC2]/30 focus:border-[#004DC2] dark:focus:ring-[#5DB922]/30 dark:focus:border-[#5DB922] transition-colors;
+    }
+
+    /* Elavated utility card */
+    .sedc-card {
+        @apply bg-white dark:bg-[#0A1931]/80 border border-slate-200/90 dark:border-white/10 rounded-2xl shadow-sm hover:shadow-md transition-all duration-200;
+    }
+}

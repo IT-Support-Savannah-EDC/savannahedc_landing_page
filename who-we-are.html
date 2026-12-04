@@ -1,53 +1,175 @@
 <!DOCTYPE html>
 <html lang="en" class="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn how Savannah Electricity Distribution Company (Savannah EDC), a subsidiary of JED, powers homes, businesses, and communities across Gombe State under GOSERC and NERC standards.">
     <title>Who We Are | Savannah EDC</title>
+    <link rel="canonical" href="https://savannahedc.com/who-we-are.html" />
 
     <link rel="icon" type="image/png" href="assets/logo.png">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: '#004DC2', secondary: '#5DB922', darkNavy: '#0A1931' },
-                    fontFamily: { sans: ['Montserrat', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/app.min.css" />
+
     <script src="js/theme.js"></script>
     <script src="js/layout.js"></script>
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
+
+<body
+    class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
     <div id="universal-navbar"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-4 py-16 w-full space-y-12 flex-grow">
-        <section class="space-y-6">
-            <div class="text-center max-w-3xl mx-auto space-y-2">
-                <span class="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">Corporate Profile</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkNavy dark:text-white">
-                    Who We Are
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Engineering the primary distribution systems across Gombe State.</p>
+    <main class="relative z-10">
+        <!-- High-Contrast Split Corporate Hero -->
+        <section
+            class="bg-gradient-to-br from-[#0A1931] via-[#0A1931] to-[#004DC2] text-white py-16 sm:py-24 border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-wide text-[#5DB922]">
+                        <span class="w-2 h-2 rounded-full bg-[#5DB922]"></span>
+                        A Subsidiary of Jos Electricity Distribution Plc (JED)
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Powering Homes, Businesses, and Progress Across the Jewel in the Savannah.
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        Savannah Electricity Distribution Company (Savannah EDC) is the dedicated energy backbone of
+                        Gombe State—delivering safe, transparent, and dependable power across every local government
+                        area.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="our-offices.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-bold text-sm transition-colors">
+                            Explore Our Area Offices
+                        </a>
+                        <a href="management-team.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition-colors">
+                            Meet Leadership
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right-Side Corporate Identity Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 space-y-5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#5DB922]">Operational Mandate
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 tabular-nums">
+                            <div class="bg-[#0A1931]/60 rounded-xl p-4 border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">11 LGAs</div>
+                                <div class="text-xs text-slate-300 mt-1">Statewide Franchise</div>
+                            </div>
+                            <div class="bg-[#0A1931]/60 rounded-xl p-4 border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-[#5DB922]">33kV &amp; 11kV</div>
+                                <div class="text-xs text-slate-300 mt-1">Distribution Network</div>
+                            </div>
+                            <div class="bg-[#0A1931]/60 rounded-xl p-4 border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">GOSERC</div>
+                                <div class="text-xs text-slate-300 mt-1">State Regulatory Alignment</div>
+                            </div>
+                            <div class="bg-[#0A1931]/60 rounded-xl p-4 border border-white/10">
+                                <div class="text-2xl sm:text-3xl font-extrabold text-white">NERC</div>
+                                <div class="text-xs text-slate-300 mt-1">National Grid Standards</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            
-            <div class="bg-white/60 dark:bg-slate-900/40 backdrop-blur-md p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800/80 shadow-sm space-y-5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                <p>
-                    Savannah Electricity Distribution Company (Savannah EDC) operates at the vital core of north-eastern Nigeria's energy network system. Established to deliver transparent, smart, and safe distribution metrics, we manage high-capacity infrastructure directly servicing industrial, commercial, and residential operational nodes.
-                </p>
-                <p>
-                    Through strict adherence to NERC regulatory mandates, integration of structural data collection tools like our central Optima+ platforms, and alignment with national NEMSA standards, we remain dedicated to transforming volatile grid vectors into safe, dependable electrical assets.
-                </p>
+        </section>
+
+        <!-- Corporate Profile Narrative -->
+        <section class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-7 sedc-card p-7 sm:p-10 space-y-5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                        Our Story &amp; Mandate
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                        Localized, Accountable Power Governance for Gombe State
+                    </h2>
+                    <div class="space-y-4 text-slate-600 dark:text-slate-300 leading-relaxed text-base">
+                        <p>
+                            Savannah Electricity Distribution Company (Savannah EDC), a subsidiary of Jos Electricity
+                            Distribution Plc (JED), is the dedicated energy backbone of Gombe State. Established with a
+                            clear mandate to transform power delivery across our communities, we manage, maintain, and
+                            expand the primary electricity distribution network serving households, local enterprises,
+                            and major industries—from our headquarters in Gombe Town to operational hubs in Billiri,
+                            Kumo, Bajoga, Dukku, Kaltungo, and beyond.
+                        </p>
+                        <p>
+                            Born out of the drive for localized, accountable power governance, our mission is rooted in
+                            a simple promise: reliable electricity should be a catalyst for Gombe’s economic growth, not
+                            a barrier to it. Operating in strict alignment with the Gombe State Electricity Regulatory
+                            Commission (GOSERC) and Nigerian Electricity Regulatory Commission (NERC) frameworks, we are
+                            modernizing legacy grid infrastructure across our 33kV and 11kV feeders through real-time
+                            network monitoring and responsive digital customer service systems.
+                        </p>
+                        <p>
+                            At Savannah EDC, we are more than an infrastructure operator—we are your neighbors,
+                            committed to delivering safe, transparent, and dependable power to every corner of Gombe
+                            State.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Core Pillars -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="sedc-card p-6 flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center shrink-0 font-extrabold">
+                            01
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#0A1931] dark:text-white">Grid &amp; Feeder Modernization
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                Upgrading 33kV and 11kV feeders, injection substations, and distribution transformers
+                                to minimize downtime and improve supply reliability across Gombe.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="sedc-card p-6 flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center shrink-0 font-extrabold">
+                            02
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#0A1931] dark:text-white">Regulatory &amp; Safety Rigor
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                Full operational compliance with GOSERC tariff frameworks, NERC service-level
+                                standards, and strict public electrical safety protocols across our network.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="sedc-card p-6 flex items-start gap-4">
+                        <div
+                            class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center shrink-0 font-extrabold">
+                            03
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg text-[#0A1931] dark:text-white">Customer-First Transparency
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
+                                Accessible local area offices, clear band tariff disclosures, digital fault ticketing,
+                                and 24/7 customer support across Gombe.
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
     <div id="universal-footer"></div>
 </body>
+
 </html>

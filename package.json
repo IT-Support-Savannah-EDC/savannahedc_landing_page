@@ -1,0 +1,28 @@
+{
+  "name": "savannahedc_landing_page",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/IT-Support-Savannah-EDC/savannahedc_landing_page.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/IT-Support-Savannah-EDC/savannahedc_landing_page/issues"
+  },
+  "homepage": "https://github.com/IT-Support-Savannah-EDC/savannahedc_landing_page#readme",
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  },
+  "scripts": {
+    "build:css": "npx tailwindcss -i ./src/input.css -o ./css/app.min.css --minify",
+    "watch:css": "npx tailwindcss -i ./src/input.css -o ./css/app.min.css --watch"
+  }
+}

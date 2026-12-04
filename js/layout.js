@@ -12,8 +12,9 @@ const SITE_NAVIGATION = [
         label: "About Us",
         children: [
             { label: "Who We Are", href: "who-we-are.html" },
-            { label: "Executive Management", href: "executive-team.html" },
-            { label: "Board of Directors", href: "directors.html" },
+            { label: "Our Directors", href: "directors.html" },
+            { label: "Our Management Team", href: "executive-team.html" },
+            
         ],
     },
     {
@@ -328,8 +329,8 @@ function renderFooter() {
           <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Corporate & Governance</h3>
           <ul class="space-y-2.5 text-sm">
             <li><a href="who-we-are.html" class="hover:text-[#5DB922] transition-colors">Who We Are</a></li>
-            <li><a href="executive-team.html" class="hover:text-[#5DB922] transition-colors">Executive Management</a></li>
-            <li><a href="directors.html" class="hover:text-[#5DB922] transition-colors">Board of Directors</a></li>
+            <li><a href="directors.html" class="hover:text-[#5DB922] transition-colors">Our Directors</a></li>
+            <li><a href="executive-team.html" class="hover:text-[#5DB922] transition-colors">Our Management Team</a></li>
             <li><a href="our-offices.html" class="hover:text-[#5DB922] transition-colors">Our Offices</a></li>
           </ul>
         </div>
@@ -340,7 +341,7 @@ function renderFooter() {
             <li>Bauchi Road, Adjacent to Ministry of Works, Gombe, Gombe State</li>
             <li>Phone: <a href="tel:+2349130778714" class="text-white hover:text-[#5DB922]">+234 913 077 8714</a></li>
             <li>WhatsApp: <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer" class="text-[#5DB922] hover:underline">+234 916 027 7148</a></li>
-            <li>Email: <a href="mailto:customercare@savannahedc.com" class="text-white hover:text-[#5DB922]">customercare@savannahedc.com</a></li>
+            <li>Email: <a href="mailto:customer.service@savannahedc.com" class="text-white hover:text-[#5DB922]">customer.service@savannahedc.com</a></li>
           </ul>
         </div>
       </div>

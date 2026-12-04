@@ -60,7 +60,7 @@
 
     <link rel="icon" type="image/png" href="assets/logo.png">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/app.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
@@ -87,283 +87,285 @@
 <body
     class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
-    <main class="max-w-6xl mx-auto px-4 py-12 w-full flex-grow space-y-12 relative z-10">
-
-        <section class="text-center space-y-4 pt-8">
-            <div class="space-y-2">
-                <h1 class="text-4xl md:text-6xl font-extrabold text-darkNavy dark:text-white tracking-tight">
-                    Powering the <span class="text-primary dark:text-secondary">Future</span> of Gombe.
-                </h1>
-                <p class="text-md md:text-xl text-slate-500 dark:text-slate-400 font-medium max-w-2xl mx-auto">
-                    Savannah Electricity Distribution Company. Delivering modern, reliable, and transparent grid
-                    infrastructure to the franchise area.
-                </p>
-            </div>
-            <div class="pt-4 flex justify-center gap-2">
-                <button onclick="window.location.href='log-a-complaint.html'"
-                    class="group inline-flex items-center justify-center gap-2 bg-primary hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-1">
-                    <span>Log a Complaint</span>
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
-                        stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3">
-                        </path>
-                    </svg>
-                </button>
-
-                <a href="customer-data.html"
-                    class="group inline-flex items-center justify-center gap-2 bg-secondary hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-1">
-                    <span>Customer Data</span>
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
-                        stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3">
-                        </path>
-                    </svg>
-                </a>
-            </div>
-        </section>
-
+    <main class="relative z-10">
+        <!-- 1. Kaduna-Inspired Split Hero -->
         <section
-            class="bg-gradient-to-br from-darkNavy to-blue-950 dark:from-slate-900 dark:to-black text-white p-8 rounded-3xl border border-primary/20 shadow-md space-y-5 flex flex-col justify-between">
-            <div class="space-y-3">
-                <span
-                    class="text-[10px] font-bold text-secondary uppercase tracking-widest px-2 py-0.5 bg-secondary/10 rounded-md border border-secondary/20 inline-block">Map
-                    Metering Scheme</span>
-                <h3 class="text-xl font-extrabold">Get a Meter</h3>
-                <p class="text-sm text-slate-300 leading-relaxed">
-                    To get a meter, please click the button below to fill out a form. Once submitted, our team will
-                    review your application and reach out to you with further instructions.
-                </p>
-                <a href="get-a-meter.html"
-                    class="group inline-flex items-center justify-center gap-2 bg-secondary hover:bg-emerald-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition transform hover:-translate-y-1">
-                    <span>Apply for a Meter</span>
-                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
-                        stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3">
-                        </path>
-                    </svg>
-                </a>
-            </div>
-        </section>
+            class="bg-gradient-to-br from-[#0A1931] via-[#0A1931] to-[#004DC2] text-white py-14 sm:py-20 lg:py-24 border-b border-white/10">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Bold Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#5DB922]">
+                        <span class="w-2 h-2 rounded-full bg-[#5DB922]"></span>
+                        Official Utility Portal • Gombe State
+                    </div>
 
-        <section
-            class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md rounded-3xl p-8 border border-slate-200/60 dark:border-slate-800 shadow-sm transition-colors">
-            <div class="text-center md:text-left mb-6">
-                <h2 class="text-2xl font-extrabold text-darkNavy dark:text-white">NERC Tariff Structure Matrix</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Current applicable energy band limits for the
-                    Gombe Service Franchise.</p>
-            </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
+                        Reliable Power Distribution for Every Home & Enterprise in Gombe.
+                    </h1>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div
-                    class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border-t-4 border-primary shadow-sm space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg text-darkNavy dark:text-white">Band A</span>
-                        <span
-                            class="bg-blue-100 dark:bg-blue-900/50 text-primary dark:text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded">Min
-                            20 Hrs</span>
-                    </div>
-                    <div class="space-y-2 text-xs divide-y divide-slate-200 dark:divide-slate-700">
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">NMD</span><span
-                                class="font-semibold dark:text-white">₦209.5/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-1</span><span
-                                class="font-semibold dark:text-white">₦209.5/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-2</span><span
-                                class="font-semibold dark:text-white">₦209.5/kWh</span></div>
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        Apply for a prepaid meter, report power faults with instant ticket tracking, verify GOSERC/NERC
+                        tariff bands, or locate your nearest Savannah EDC area office.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="get-a-meter.html"
+                            class="inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-extrabold text-sm shadow-lg transition-colors">
+                            Apply for a Meter
+                        </a>
+                        <a href="log-a-complaint.html"
+                            class="inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-sm transition-colors">
+                            Log a Fault / Complaint
+                        </a>
                     </div>
                 </div>
-                <div
-                    class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border-t-4 border-secondary shadow-sm space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg text-darkNavy dark:text-white">Band B</span>
-                        <span
-                            class="bg-green-100 dark:bg-green-900/50 text-secondary text-[10px] font-bold px-2 py-0.5 rounded">Min
-                            16 Hrs</span>
-                    </div>
-                    <div class="space-y-2 text-xs divide-y divide-slate-200 dark:divide-slate-700">
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">NMD</span><span
-                                class="font-semibold dark:text-white">₦63.26/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-1</span><span
-                                class="font-semibold dark:text-white">₦68.02/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-2</span><span
-                                class="font-semibold dark:text-white">₦71.97/kWh</span></div>
-                    </div>
-                </div>
-                <div
-                    class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border-t-4 border-primary shadow-sm space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg text-darkNavy dark:text-white">Band C</span>
-                        <span
-                            class="bg-blue-100 dark:bg-blue-900/50 text-primary dark:text-blue-300 text-[10px] font-bold px-2 py-0.5 rounded">Min
-                            12 Hrs</span>
-                    </div>
-                    <div class="space-y-2 text-xs divide-y divide-slate-200 dark:divide-slate-700">
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">NMD</span><span
-                                class="font-semibold dark:text-white">₦52.83/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-1</span><span
-                                class="font-semibold dark:text-white">₦58.01/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-2</span><span
-                                class="font-semibold dark:text-white">₦59.45/kWh</span></div>
-                    </div>
-                </div>
-                <div
-                    class="bg-slate-50 dark:bg-slate-800/80 rounded-2xl p-5 border-t-4 border-secondary shadow-sm space-y-4">
-                    <div class="flex justify-between items-center">
-                        <span class="font-bold text-lg text-darkNavy dark:text-white">Band D</span>
-                        <span
-                            class="bg-green-100 dark:bg-green-900/50 text-secondary text-[10px] font-bold px-2 py-0.5 rounded">Min
-                            8 Hrs</span>
-                    </div>
-                    <div class="space-y-2 text-xs divide-y divide-slate-200 dark:divide-slate-700">
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">NMD</span><span
-                                class="font-semibold dark:text-white">₦40.12/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-1</span><span
-                                class="font-semibold dark:text-white">₦54.24/kWh</span></div>
-                        <div class="flex justify-between py-1.5"><span
-                                class="text-slate-500 dark:text-slate-400">MD-2</span><span
-                                class="font-semibold dark:text-white">₦54.24/kWh</span></div>
+
+                <!-- Right Column: Quick-Access Self-Service Card -->
+                <div class="lg:col-span-5">
+                    <div
+                        class="bg-white dark:bg-[#0A1931] text-[#0A1931] dark:text-white rounded-2xl p-6 sm:p-7 shadow-2xl border border-white/20 space-y-5">
+                        <div
+                            class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold tracking-tight">Customer Quick Desk</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Direct digital services
+                                    across Gombe State</p>
+                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922]">
+                                24/7 Active
+                            </span>
+                        </div>
+
+                        <div class="space-y-3">
+                            <a href="get-a-meter.html"
+                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
+                                <div>
+                                    <div
+                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
+                                        New Meter Request</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Residential, commercial & MD
+                                        premises</div>
+                                </div>
+                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
+                            </a>
+
+                            <a href="tariff-bands.html"
+                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
+                                <div>
+                                    <div
+                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
+                                        Tariff Bands (Band A–E)</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Approved ₦/kWh rates & daily
+                                        supply hours</div>
+                                </div>
+                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
+                            </a>
+
+                            <a href="e-payment-channels.html"
+                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
+                                <div>
+                                    <div
+                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
+                                        Authorized Payment Channels</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Approved banks, fintech apps
+                                        & cash offices</div>
+                                </div>
+                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
+                            </a>
+
+                            <a href="our-offices.html"
+                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
+                                <div>
+                                    <div
+                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
+                                        Find an Area Office</div>
+                                    <div class="text-xs text-slate-500 dark:text-slate-400">Gombe Town, Billiri, Kumo,
+                                        Bajoga, Dukku & Kaltungo</div>
+                                </div>
+                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 relative z-10">
-
-            <section
-                class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 shadow-sm space-y-5 transition-colors duration-300">
-                <h3 class="font-extrabold text-xl text-darkNavy dark:text-white">Social Media</h3>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <!-- Facebook -->
-                    <a href="https://facebook.com/SavannahEDC" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-[#1877F2]/5 dark:hover:bg-[#1877F2]/10 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div class="text-[#1877F2] group-hover:scale-110 transition-transform flex-shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">Facebook</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">@SavannahEDC</p>
-                        </div>
-                    </a>
-
-                    <!-- X (Twitter) -->
-                    <a href="https://x.com/SavannahEDC" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-black/5 dark:hover:bg-white/5 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div
-                            class="text-slate-900 dark:text-white group-hover:scale-110 transition-transform flex-shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">X (Twitter)</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">@SavannahEDC</p>
-                        </div>
-                    </a>
-
-                    <!-- Instagram -->
-                    <a href="https://instagram.com/savannah_edc" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-[#E1306C]/5 dark:hover:bg-[#E1306C]/10 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div class="text-[#E1306C] group-hover:scale-110 transition-transform flex-shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">Instagram</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">@Savannah_EDC</p>
-                        </div>
-                    </a>
-
-                    <!-- LinkedIn -->
-                    <a href="https://www.linkedin.com/company/savannahedc" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-[#0A66C2]/5 dark:hover:bg-[#0A66C2]/10 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div class="text-[#0A66C2] group-hover:scale-110 transition-transform flex-shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">LinkedIn</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">@SavannahEDC</p>
-                        </div>
-                    </a>
-
-                    <!-- WhatsApp -->
-                    <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-[#25D366]/5 dark:hover:bg-[#25D366]/10 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div
-                            class="text-[#25D366] group-hover:scale-110 transition-transform w-5 h-5 flex items-center justify-center overflow-visible">
-                            <svg class="w-6 h-6 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24">
-                                <path
-                                    d="M12.031 0C5.385 0 0 5.384 0 12.03c0 2.122.553 4.195 1.602 6.02L.266 24l6.09-1.602C8.136 23.36 10.057 23.93 12.025 23.93h.006C18.675 23.93 24 18.544 24 11.905 24 8.683 22.75 5.642 20.472 3.362 18.196 1.085 15.16 0 12.031 0zm.012 21.92h-.006c-1.782 0-3.528-.479-5.056-1.385l-.362-.215-3.757.985.999-3.666-.236-.376A9.972 9.972 0 011.996 11.9c0-5.518 4.492-10.009 10.019-10.009 2.673 0 5.184 1.042 7.075 2.934 1.89 1.892 2.93 4.402 2.93 7.075 0 5.515-4.49 10.006-10.008 10.019zM17.5 14.5c-.3-.15-1.78-.88-2.05-.98-.28-.1-.48-.15-.68.15-.2.3-.78.98-.95 1.18-.18.2-.35.23-.65.08-1.55-.78-2.78-1.73-3.83-3.15-.28-.38.28-.35.85-1.48.1-.2.05-.38-.03-.53-.08-.15-.68-1.63-.93-2.23-.25-.58-.5-.5-.68-.5-.18 0-.38-.03-.58-.03-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.9 1.23 3.1.15.2 2.1 3.2 5.1 4.5 1.8.8 2.45.88 3.35.78.9-.1 1.78-.73 2.05-1.43.28-.7.28-1.3.2-1.43-.08-.13-.28-.2-.58-.35z" />
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">WhatsApp</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">Click to initialize instant
-                                message</p>
-                        </div>
-                    </a>
+        <!-- 2. Elevated 4-Card Service Matrix -->
+        <section class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                        Customer Self-Service
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight mt-1">
+                        Everything You Need to Manage Your Supply
+                    </h2>
                 </div>
-            </section>
 
-            <section
-                class="bg-white/80 dark:bg-slate-900/60 backdrop-blur-md p-8 rounded-3xl border border-slate-200/60 dark:border-slate-800 shadow-sm space-y-5">
-                <h3 class="font-extrabold text-xl text-darkNavy dark:text-white">Support Channels</h3>
-                <div class="space-y-3">
-                    <a href="tel:+2349130778714"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-blue-50/50 dark:hover:bg-slate-700 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div class="text-primary dark:text-blue-400 group-hover:scale-110 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M2.25 6.622a2.25 2.25 0 01.659-1.59l1.87-1.87a2.25 2.25 0 013.182 0l2.909 2.909a2.25 2.25 0 010 3.182l-1.39 1.39a11.94 11.94 0 004.828 4.828l1.39-1.39a2.25 2.25 0 013.182 0l2.909 2.909a2.25 2.25 0 010 3.182l-1.87 1.87a2.25 2.25 0 01-1.59.659c-7.908 0-14.307-6.399-14.307-14.307 0-.58.046-1.154.135-1.714z">
-                                </path>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">Phone Hotline</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">+234 913 077 8714</p>
-                        </div>
-                    </a>
-                    <a href="mailto:customer.service@savannahedc.com"
-                        class="flex items-center gap-4 p-4 bg-slate-50 dark:bg-slate-800/80 hover:bg-green-50/50 dark:hover:bg-slate-700 rounded-xl border border-slate-100 dark:border-slate-700 transition group">
-                        <div class="text-secondary group-hover:scale-110 transition-transform">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5"
-                                viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75">
-                                </path>
-                            </svg>
-                        </div>
-                        <div>
-                            <p class="font-bold text-sm text-slate-800 dark:text-white">Email Address</p>
-                            <p class="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
-                                customer.service@savannahedc.com
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <a href="get-a-meter.html" class="sedc-card p-6 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
+                                ⚡
+                            </div>
+                            <h3
+                                class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                Get a Meter
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Submit your meter application online with your NEMSA wiring certificate and get an
+                                instant reference number.
                             </p>
                         </div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Start Application →</div>
+                    </a>
+
+                    <a href="log-a-complaint.html" class="sedc-card p-6 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
+                                🛠️
+                            </div>
+                            <h3
+                                class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                Log a Complaint
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Report feeder outages, transformer faults, billing discrepancies, or meter errors
+                                directly to technical dispatch.
+                            </p>
+                        </div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Report an Issue →</div>
+                    </a>
+
+                    <a href="tariff-bands.html" class="sedc-card p-6 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
+                                📊
+                            </div>
+                            <h3
+                                class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                Tariff Bands & Rates
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Check current Band A to Band E energy rates per kWh and committed daily hours of
+                                electricity supply.
+                            </p>
+                        </div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">View Tariff Table →</div>
+                    </a>
+
+                    <a href="our-offices.html" class="sedc-card p-6 flex flex-col justify-between group">
+                        <div class="space-y-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
+                                📍
+                            </div>
+                            <h3
+                                class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                Our Offices
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Visit our Bauchi Road headquarters in Gombe or any of our regional customer service hubs
+                                across the state.
+                            </p>
+                        </div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Locate Nearest Office →
+                        </div>
                     </a>
                 </div>
-            </section>
-        </div>
+            </div>
+        </section>
 
+        <!-- 3. About Savannah EDC & Gombe Franchise Banner -->
+        <section class="py-14 bg-white dark:bg-[#0A1931]/50 border-y border-slate-200/80 dark:border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                        About Savannah EDC • A Subsidiary of JED
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                        Dedicated to Modernizing Power Across Gombe State
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Operating under GOSERC and NEMSA regulatory oversight, Savannah EDC manages distribution
+                        infrastructure across Gombe Town, Billiri, Kumo, Bajoga, Dukku, Kaltungo, and surrounding
+                        communities—backed by our central Optima+ smart grid telemetry platform.
+                    </p>
+                </div>
+                <div class="lg:col-span-4 flex lg:justify-end">
+                    <a href="who-we-are.html"
+                        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] text-white font-bold text-sm transition-colors">
+                        Read Our Full Profile →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Fixed Side-by-Side Contact & Support Channels -->
+        <section class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Card 1: Direct Inquiry -->
+                    <div class="sedc-card p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <span
+                                class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Customer Care Desk
+                            </span>
+                            <h2 class="text-2xl font-extrabold text-[#0A1931] dark:text-white">
+                                Need Assistance With Your Account?
+                            </h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Send an inquiry directly to our Gombe Customer Experience team or visit our headquarters
+                                at Bauchi Road, Adjacent to Ministry of Works, Gombe.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="contact-us.html"
+                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] text-white font-bold text-sm transition-colors">
+                                Send Us a Message
+                            </a>
+                            <a href="tel:+2349130778714"
+                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl border border-slate-300 dark:border-white/15 font-bold text-sm text-[#0A1931] dark:text-white hover:border-[#004DC2] tabular-nums transition-colors">
+                                Call +234 913 077 8714
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Instant Digital Support -->
+                    <div class="sedc-card p-7 sm:p-8 flex flex-col justify-between space-y-6">
+                        <div class="space-y-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-[#5DB922]">
+                                Instant Messaging
+                            </span>
+                            <h2 class="text-2xl font-extrabold text-[#0A1931] dark:text-white">
+                                Chat Directly With Customer Care
+                            </h2>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Connect with a live Savannah EDC support agent on WhatsApp for quick billing
+                                clarifications, feeder status checks, or ticket follow-ups.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-extrabold text-sm transition-colors">
+                                Open WhatsApp Support
+                            </a>
+                            <a href="mailto:customercare@savannahedc.com"
+                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl border border-slate-300 dark:border-white/15 font-bold text-sm text-[#0A1931] dark:text-white hover:border-[#004DC2] transition-colors">
+                                Email Support
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
 </body>
