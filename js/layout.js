@@ -348,7 +348,7 @@ function renderFooter() {
       <div class="border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <p>© ${year} Savannah Electricity Distribution Company (Savannah EDC).</p>
-          <p>Regulated by GOSERC & NERC</p>
+          <p>Regulated by GOSERC</p>
         </div>
       </div>
     </footer>
