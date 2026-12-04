@@ -1,232 +1,397 @@
-// js/layout.js
-document.addEventListener("DOMContentLoaded", () => {
-    // 1. DYNAMICALLY GENERATE AND INJECT THE UNIVERSAL STYLE RULES INTO <HEAD>
-    if (!document.getElementById("universal-layout-styles")) {
-        const styleBlock = document.createElement("style");
-        styleBlock.id = "universal-layout-styles";
-        styleBlock.innerHTML = `
-            .accelerated-orb {
-                will-change: transform, opacity;
-                transform: translateZ(0);
-                backface-visibility: hidden;
-            }
-            @keyframes powerSurge {
-                0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.12; }
-                50% { transform: scale(1.35) translate3d(15px, -15px, 0); opacity: 0.22; }
-            }
-            @keyframes flowingCurrentLeft {
-                0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.25; }
-                50% { transform: translate3d(110px, 25px, 0); opacity: 0.35; }
-            }
-            .animate-surge { animation: powerSurge 8s ease-in-out infinite; }
-            .animate-drift-left { animation: flowingCurrentLeft 14s ease-in-out infinite; }
-        `;
-        document.head.appendChild(styleBlock);
+/**
+ * Savannah EDC - Unified Layout, Ambient Canvas, Theme Sync & Navigation Engine
+ * Brand Palette: Substation Navy (#0A1931), Grid Blue (#004DC2), Energized Green (#5DB922)
+ */
+
+const SITE_NAVIGATION = [
+    {
+        label: "Home",
+        href: "index.html",
+    },
+    {
+        label: "About Us",
+        children: [
+            { label: "Who We Are", href: "who-we-are.html" },
+            { label: "Executive Management", href: "executive-team.html" },
+            { label: "Board of Directors", href: "directors.html" },
+        ],
+    },
+    {
+        label: "Customer Experience",
+        children: [
+            { label: "Get a Meter", href: "get-a-meter.html" },
+            { label: "Log a Complaint", href: "log-a-complaint.html" },
+            { label: "Tariff Bands & Rates", href: "tariff-bands.html" },
+            { label: "Our Offices", href: "our-offices.html" },
+            { label: "GOSERC", href: "https://www.goserc.gm.gov.ng/", external: true },
+        ],
+    },
+    {
+        label: "Payments",
+        children: [
+            { label: "E-Payment Channels", href: "e-payment-channels.html" },
+        ],
+    },
+    {
+        label: "Contact Us",
+        href: "contact-us.html",
+    },
+];
+
+function getCurrentPage() {
+    const path = window.location.pathname.split("/").pop();
+    return path === "" ? "index.html" : path;
+}
+
+function isLinkActive(item, currentPage) {
+    if (item.href && item.href === currentPage) return true;
+    if (item.children) {
+        return item.children.some((child) => child.href === currentPage);
+    }
+    return false;
+}
+
+/**
+ * Injects GPU-accelerated ambient background glow animation (Light & Dark mode aware)
+ */
+function injectAmbientBackground() {
+    if (!document.getElementById("sedc-ambient-styles")) {
+        const style = document.createElement("style");
+        style.id = "sedc-ambient-styles";
+        style.textContent = `
+      @keyframes sedcSurge {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(28px, -22px, 0) scale(1.07); }
+      }
+      @keyframes sedcDriftLeft {
+        0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+        50% { transform: translate3d(-32px, 24px, 0) scale(1.05); }
+      }
+      .animate-sedc-surge {
+        animation: sedcSurge 14s ease-in-out infinite;
+        will-change: transform;
+      }
+      .animate-sedc-drift {
+        animation: sedcDriftLeft 18s ease-in-out infinite;
+        will-change: transform;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animate-sedc-surge, .animate-sedc-drift {
+          animation: none !important;
+        }
+      }
+    `;
+        document.head.appendChild(style);
     }
 
-    // 2. PARSE CURRENT ROUTE PATH FOR UNIVERSAL NAV LINK TRACKING
-    const currentPath = window.location.pathname.split("/").pop() || "index.html";
-    
-    // Desktop active states
-    const activeClass = (page) => currentPath === page 
-        ? "text-primary dark:text-secondary font-extrabold border-b-2 border-primary dark:border-secondary pb-1" 
-        : "text-darkNavy dark:text-slate-300 hover:text-primary dark:hover:text-white font-bold transition pb-1";
+    if (!document.getElementById("sedc-ambient-bg")) {
+        const ambientHTML = `
+      <div id="sedc-ambient-bg" aria-hidden="true" class="fixed inset-0 -z-10 overflow-hidden pointer-events-none select-none">
+        <div class="animate-sedc-surge absolute -top-32 -left-24 w-[420px] h-[420px] sm:w-[540px] sm:h-[540px] rounded-full bg-[#004DC2]/[0.08] dark:bg-[#004DC2]/[0.18] blur-3xl"></div>
+        <div class="animate-sedc-drift absolute top-1/3 -right-28 w-[380px] h-[380px] sm:w-[500px] sm:h-[500px] rounded-full bg-[#5DB922]/[0.08] dark:bg-[#5DB922]/[0.14] blur-3xl"></div>
+        <div class="animate-sedc-surge absolute -bottom-36 left-1/4 w-[400px] h-[400px] rounded-full bg-[#004DC2]/[0.06] dark:bg-[#004DC2]/[0.12] blur-3xl"></div>
+      </div>
+    `;
+        document.body.insertAdjacentHTML("afterbegin", ambientHTML);
+    }
+}
 
-    // Mobile active states (uses clean vertical left accents instead of horizontal underlines)
-    const mobileActiveClass = (page) => currentPath === page
-        ? "block px-3 py-2 text-sm font-extrabold text-primary dark:text-secondary bg-primary/5 dark:bg-secondary/5 rounded-xl border-l-4 border-primary dark:border-secondary"
-        : "block px-3 py-2 text-sm font-bold text-darkNavy dark:text-slate-300 hover:text-primary dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800/40 rounded-xl transition";
+/**
+ * Syncs Dark/Light theme toggle button icons with current html.dark state and theme.js
+ */
+function syncThemeIcons() {
+    const isDark = document.documentElement.classList.contains("dark");
+    document.querySelectorAll("[data-theme-sun]").forEach((el) => {
+        el.classList.toggle("hidden", !isDark);
+    });
+    document.querySelectorAll("[data-theme-moon]").forEach((el) => {
+        el.classList.toggle("hidden", isDark);
+    });
+}
 
-    const isAboutActive = ["who-we-are.html", "management-team.html", "our-offices.html"].includes(currentPath);
-    const isCustomerExperienceActive = ["our-offices.html", "standards.html", "collection-policies.html", "log-a-complaint.html", "contact-us.html"].includes(currentPath);
-    const isPaymentGatewaysActive = ["wema-bank-accounts.html", "aggregators.html"].includes(currentPath);
+function handleThemeToggle() {
+    if (typeof window.toggleTheme === "function") {
+        window.toggleTheme();
+    } else {
+        const isDark = document.documentElement.classList.toggle("dark");
+        try {
+            localStorage.setItem("theme", isDark ? "dark" : "light");
+        } catch (_) { }
+    }
+    syncThemeIcons();
+}
 
-    // 3. DEFINE COMPONENT TEMPLATES
-    const ambientCanvasHTML = `
-        <div class="absolute inset-0 z-0 pointer-events-none transition-opacity duration-500">
-            <div class="absolute inset-0 bg-[radial-gradient(#0A1931_1px,transparent_1px)] [background-size:28px_28px] opacity-[0.08] dark:opacity-0 transition-opacity"></div>
-            <div class="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-primary/20 blur-[100px] accelerated-orb animate-surge dark:opacity-0 transition-opacity"></div>
-            
-            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1E293B_1px,transparent_1px),linear-gradient(to_bottom,#1E293B_1px,transparent_1px)] bg-[size:32px_32px] opacity-0 dark:opacity-25 transition-opacity"></div>
-            <div class="absolute top-[-5%] left-[-5%] w-[550px] h-[550px] rounded-full bg-primary/35 blur-[100px] accelerated-orb animate-drift-left opacity-0 dark:opacity-100 transition-opacity"></div>
+function renderHeader() {
+    const currentPage = getCurrentPage();
+
+    const desktopLinksHTML = SITE_NAVIGATION.map((item) => {
+        const active = isLinkActive(item, currentPage);
+        const activeClasses = active
+            ? "text-[#004DC2] dark:text-[#5DB922] bg-[#004DC2]/[0.06] dark:bg-white/[0.06] border-b-2 border-[#004DC2] dark:border-[#5DB922]"
+            : "text-[#0A1931] dark:text-slate-100 hover:text-[#004DC2] dark:hover:text-[#5DB922] hover:bg-slate-100/70 dark:hover:bg-white/[0.04] border-b-2 border-transparent";
+
+        if (!item.children) {
+            return `
+        <a href="${item.href}"
+           class="px-3.5 py-2.5 rounded-t-lg text-sm font-bold tracking-wide transition-all ${activeClasses}">
+          ${item.label}
+        </a>
+      `;
+        }
+
+        const dropdownItemsHTML = item.children
+            .map((sub) => {
+                const subActive = sub.href === currentPage;
+                const targetAttr = sub.external ? 'target="_blank" rel="noopener noreferrer"' : "";
+                return `
+          <a href="${sub.href}" ${targetAttr}
+             class="block px-4 py-2.5 text-sm rounded-lg transition-colors ${subActive
+                        ? "bg-[#004DC2]/[0.08] dark:bg-white/[0.08] text-[#004DC2] dark:text-[#5DB922] font-bold"
+                        : "text-slate-700 dark:text-slate-200 font-semibold hover:bg-slate-50 dark:hover:bg-white/[0.05] hover:text-[#004DC2] dark:hover:text-[#5DB922]"
+                    }">
+            ${sub.label}${sub.external ? " ↗" : ""}
+          </a>
+        `;
+            })
+            .join("");
+
+        return `
+      <div class="relative group">
+        <button type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-t-lg text-sm font-bold tracking-wide transition-all ${activeClasses}">
+          <span>${item.label}</span>
+          <svg class="w-4 h-4 opacity-75 transition-transform duration-150 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-1.5 w-60 z-50">
+          <div class="bg-white dark:bg-[#0A1931] rounded-xl shadow-xl border border-slate-200/90 dark:border-white/10 p-2 space-y-0.5">
+            ${dropdownItemsHTML}
+          </div>
         </div>
+      </div>
     `;
+    }).join("");
 
-    const globalHeaderHTML = `
-        <div class="bg-darkNavy dark:bg-black text-white text-[11px] font-bold py-2.5 px-4 text-center tracking-wider uppercase border-b border-white/10 dark:border-slate-800 relative z-10">
-            <div class="max-w-6xl mx-auto flex items-center justify-center gap-2">
-                <span class="flex h-2 w-2 relative">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
-                </span>
-                Gombe Franchise Grid Status: <span class="text-secondary">Normal / Operational</span>
-            </div>
+    const mobileLinksHTML = SITE_NAVIGATION.map((item) => {
+        const active = isLinkActive(item, currentPage);
+
+        if (!item.children) {
+            return `
+        <a href="${item.href}"
+           class="block px-4 py-3 rounded-r-xl text-base font-bold transition-colors ${active
+                    ? "border-l-4 border-[#004DC2] dark:border-[#5DB922] bg-[#004DC2]/[0.07] dark:bg-white/[0.07] text-[#004DC2] dark:text-[#5DB922]"
+                    : "text-[#0A1931] dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-white/[0.05]"
+                }">
+          ${item.label}
+        </a>
+      `;
+        }
+
+        const subLinksHTML = item.children
+            .map((sub) => {
+                const subActive = sub.href === currentPage;
+                const targetAttr = sub.external ? 'target="_blank" rel="noopener noreferrer"' : "";
+                return `
+          <a href="${sub.href}" ${targetAttr}
+             class="block pl-7 pr-4 py-2.5 rounded-r-lg text-sm transition-colors ${subActive
+                        ? "border-l-4 border-[#004DC2] dark:border-[#5DB922] bg-[#004DC2]/[0.07] dark:bg-white/[0.07] text-[#004DC2] dark:text-[#5DB922] font-bold"
+                        : "text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-white/[0.04] hover:text-[#004DC2] dark:hover:text-[#5DB922]"
+                    }">
+            ${sub.label}${sub.external ? " ↗" : ""}
+          </a>
+        `;
+            })
+            .join("");
+
+        return `
+      <div class="space-y-1">
+        <div class="px-4 pt-2 pb-1 text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+          ${item.label}
+        </div>
+        ${subLinksHTML}
+      </div>
+    `;
+    }).join("");
+
+    const themeToggleButtonHTML = `
+    <button type="button" data-theme-toggle aria-label="Toggle Dark or Light Mode" title="Switch Theme"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-xl border border-slate-200/90 dark:border-white/15 bg-slate-50/80 dark:bg-white/[0.06] text-[#0A1931] dark:text-slate-100 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:text-[#004DC2] dark:hover:text-[#5DB922] transition-colors">
+      <!-- Sun Icon (shown in Dark Mode) -->
+      <svg data-theme-sun class="hidden w-5 h-5 text-[#5DB922]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+      </svg>
+      <!-- Moon Icon (shown in Light Mode) -->
+      <svg data-theme-moon class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+      </svg>
+    </button>
+  `;
+
+    return `
+    <!-- Top Utility Bar -->
+    <div class="bg-[#0A1931] text-white text-xs border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#5DB922]"></span>
+          <span class="font-semibold text-slate-200">Powering Gombe State</span>
+        </div>
+        <div class="flex items-center gap-4 text-slate-200">
+          <a href="tel:+2349130778714" class="hover:text-[#5DB922] transition-colors font-semibold">
+            24/7 Care: +234 913 077 8714
+          </a>
+          <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-1 text-[#5DB922] font-bold hover:underline">
+            WhatsApp Support
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Sticky Navbar -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-[#0A1931]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-white/10 shadow-xs transition-colors">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+        <!-- Brand Logo & Company Name -->
+        <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+          <img src="assets/logo.png" alt="Savannah EDC Logo" class="h-11 w-auto object-contain" />
+          <div class="flex flex-col leading-tight">
+            <span class="text-base sm:text-lg font-extrabold tracking-tight text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+              SAVANNAH EDC
+            </span>
+            <span class="text-[10px] sm:text-[11px] font-bold tracking-wide text-slate-500 dark:text-slate-400">
+              A Subsidiary of JED
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation + Theme Toggle -->
+        <div class="hidden lg:flex items-center gap-2">
+          <nav class="flex items-center gap-1" aria-label="Main Navigation">
+            ${desktopLinksHTML}
+          </nav>
+          <div class="pl-2 ml-1 border-l border-slate-200 dark:border-white/15">
+            ${themeToggleButtonHTML}
+          </div>
         </div>
 
-        <nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-50 transition-colors relative">
-            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-                <a href="index.html" class="flex items-center gap-2.5 font-bold tracking-widest relative z-50">
-                    <img src="assets/logo.png" alt="Logo" class="h-9 w-auto" onerror="this.style.display='none'">
-                    <div class="flex flex-col leading-none">
-                        <span class="text-xl text-primary dark:text-white">SAVANNAH EDC</span>
-                        <span class="text-[10px] tracking-wide font-bold opacity-80 mt-0.5">A Subsidiary of <span class="text-orange-400 opacity-100">Jos Electricity Distribution Plc</span></span>
-                    </div>
-                </a>
+        <!-- Mobile Controls: Theme Toggle + Hamburger Button -->
+        <div class="flex lg:hidden items-center gap-2">
+          ${themeToggleButtonHTML}
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false"
+                  class="inline-flex items-center justify-center w-12 h-12 rounded-xl text-[#0A1931] dark:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+            <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-                <div class="hidden md:flex items-center gap-6 text-sm">
-                    <a href="index.html" class="${activeClass('index.html')}">Home</a>
-                    
-                    <div class="relative group py-2">
-                        <button class="flex items-center gap-1 ${isAboutActive ? 'text-primary dark:text-secondary font-extrabold' : 'text-darkNavy dark:text-slate-300 hover:text-primary dark:hover:text-white'} font-bold transition">
-                            About Us
-                            <svg class="w-4 h-4 transform group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
-                            </svg>
-                        </button>
-                        
-                        <div class="absolute top-full left-0 mt-1 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 delay-150 group-hover:delay-0 transform translate-y-2 group-hover:translate-y-0 z-50 before:absolute before:-top-4 before:left-0 before:w-full before:h-4 before:content-['']">
-                            <div class="p-1.5 space-y-0.5 bg-white dark:bg-slate-900 rounded-2xl relative z-10 overflow-hidden">
-                                <a href="who-we-are.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'who-we-are.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Who We Are</a>
-                                <a href="directors.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'directors.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Our Directors</a>
-                                <a href="management-team.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'management-team.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Our Management Team</a>
-                            </div>
-                        </div>
-                    </div>
+      <!-- Mobile Navigation Drawer -->
+      <div id="mobile-menu-drawer" class="hidden lg:hidden bg-white dark:bg-[#0A1931] border-t border-slate-200 dark:border-white/10 px-4 pt-3 pb-6 space-y-3 max-h-[82vh] overflow-y-auto shadow-xl">
+        ${mobileLinksHTML}
+      </div>
+    </header>
+  `;
+}
 
-                    <div class="relative group py-2">
-                        <button class="flex items-center gap-1 ${isCustomerExperienceActive ? 'text-primary dark:text-secondary font-extrabold' : 'text-darkNavy dark:text-slate-300 hover:text-primary dark:hover:text-white'} font-bold transition">
-                            Customer Experience
-                            <svg class="w-4 h-4 transform group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
-                            </svg>
-                        </button>
-
-                        <div class="absolute top-full left-0 mt-1 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 delay-150 group-hover:delay-0 transform translate-y-2 group-hover:translate-y-0 z-50 before:absolute before:-top-4 before:left-0 before:w-full before:h-4 before:content-['']">
-                            <div class="p-1.5 space-y-0.5 bg-white dark:bg-slate-900 rounded-2xl relative z-10 overflow-hidden">
-                                <a href="our-offices.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'our-offices.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Our Offices</a>
-                                <a href="get-a-meter.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'get-a-meter.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Get a Meter</a>
-                                <a href="https://nerc.gov.ng/resource-category/guidelines-standards/" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'standards.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Material Standards NESIS</a>
-                                <!--<a href="collection-policies.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'collection-policies.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Collection Policies</a>-->
-                                <a href="log-a-complaint.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'log-a-complaint.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Log a Complaint</a>
-                                <a href="contact-us.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'contact-us.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Contact Us</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="relative group py-2">
-                        <button class="flex items-center gap-1 ${isPaymentGatewaysActive ? 'text-primary dark:text-secondary font-extrabold' : 'text-darkNavy dark:text-slate-300 hover:text-primary dark:hover:text-white'} font-bold transition">
-                            Payment Channels
-                            <svg class="w-4 h-4 transform group-hover:rotate-180 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
-                            </svg>
-                        </button>
-                        
-                        <div class="absolute top-full left-0 mt-1 w-52 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xl opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 delay-150 group-hover:delay-0 transform translate-y-2 group-hover:translate-y-0 z-50 before:absolute before:-top-4 before:left-0 before:w-full before:h-4 before:content-['']">
-                            <div class="p-1.5 space-y-0.5 bg-white dark:bg-slate-900 rounded-2xl relative z-10 overflow-hidden">
-                                <a href="wema-bank-accounts.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'wema-bank-accounts.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Wema Bank Accounts</a>
-                                <a href="e-payment-channels.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'e-payment-channels.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">E-Payment Channels</a>
-                                <a href="aggregators.html" class="block px-4 py-2.5 text-xs font-bold rounded-xl ${currentPath === 'aggregators.html' ? 'bg-primary/5 text-primary dark:text-secondary' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'} transition">Aggregators</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <a href="staff.html" class="${activeClass('staff.html')}">Staff</a>
-                </div>
-                
-                <div class="flex items-center gap-1.5 relative z-50">
-                    <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                    </button>
-
-                    <button id="mobile-menu-toggle" class="block md:hidden p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition focus:outline-none" aria-label="Toggle Navigation Menu">
-                        <svg class="w-6 h-6 menu-icon-closed" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                        <svg class="w-6 h-6 menu-icon-open hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
+function renderFooter() {
+    const year = new Date().getFullYear();
+    return `
+    <footer class="bg-[#0A1931] text-slate-300 border-t border-white/10 mt-16 relative z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="assets/logo.png" alt="Savannah EDC" class="h-11 w-auto bg-white rounded-lg p-1.5" />
+            <div>
+              <div class="text-white font-extrabold tracking-tight text-base">SAVANNAH EDC</div>
+              <div class="text-[11px] font-bold text-[#5DB922]">A Subsidiary of JED</div>
             </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Savannah Electricity Distribution Company (Savannah EDC), a subsidiary of Jos Electricity Distribution Plc (JED), delivering safe and reliable power across Gombe State.
+          </p>
+        </div>
 
-            <div id="mobile-menu" class="hidden md:hidden border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md px-4 py-4 space-y-4 shadow-xl absolute top-full left-0 w-full z-40 overflow-y-auto max-h-[calc(100vh-80px)] transition-all">
-                <div class="space-y-1">
-                    <a href="index.html" class="${mobileActiveClass('index.html')}">Home</a>
-                </div>
-                
-                <div class="space-y-1">
-                    <div class="px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase">About Us</div>
-                    <a href="who-we-are.html" class="${mobileActiveClass('who-we-are.html')}">Who We Are</a>
-                    <a href="management-team.html" class="${mobileActiveClass('management-team.html')}">Management Team</a>
-                </div>
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Customer Self-Service</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="get-a-meter.html" class="hover:text-[#5DB922] transition-colors">Apply for a Meter</a></li>
+            <li><a href="e-payment-channels.html" class="hover:text-[#5DB922] transition-colors">E-Payment Channels</a></li>
+            <li><a href="log-a-complaint.html" class="hover:text-[#5DB922] transition-colors">Log a Complaint / Fault</a></li>
+            <li><a href="tariff-bands.html" class="hover:text-[#5DB922] transition-colors">Tariff Bands & Rates</a></li>
+          </ul>
+        </div>
 
-                <div class="space-y-1">
-                    <div class="px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase">Customer Experience</div>
-                    <a href="our-offices.html" class="${mobileActiveClass('our-offices.html')}">Our Offices</a>
-                    <a href="standards.html" class="${mobileActiveClass('standards.html')}">Material Standards</a>
-                    <a href="collection-policies.html" class="${mobileActiveClass('collection-policies.html')}">Collection Policies</a>
-                    <a href="log-a-complaint.html" class="${mobileActiveClass('log-a-complaint.html')}">Log a Complaint</a>
-                    <a href="contact-us.html" class="${mobileActiveClass('contact-us.html')}">Contact Us</a>
-                </div>
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Corporate & Governance</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="who-we-are.html" class="hover:text-[#5DB922] transition-colors">Who We Are</a></li>
+            <li><a href="executive-team.html" class="hover:text-[#5DB922] transition-colors">Executive Management</a></li>
+            <li><a href="directors.html" class="hover:text-[#5DB922] transition-colors">Board of Directors</a></li>
+            <li><a href="our-offices.html" class="hover:text-[#5DB922] transition-colors">Our Offices</a></li>
+          </ul>
+        </div>
 
-                <div class="space-y-1">
-                    <div class="px-3 text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500 uppercase">Payment Gateways</div>
-                    <a href="wema-bank-accounts.html" class="${mobileActiveClass('wema-bank-accounts.html')}">Wema Bank Accounts</a>
-                    <a href="aggregators.html" class="${mobileActiveClass('aggregators.html')}">Aggregators</a>
-                </div>
+        <div>
+          <h3 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Headquarters & Care</h3>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li>Bauchi Road, Adjacent to Ministry of Works, Gombe, Gombe State</li>
+            <li>Phone: <a href="tel:+2349130778714" class="text-white hover:text-[#5DB922]">+234 913 077 8714</a></li>
+            <li>WhatsApp: <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer" class="text-[#5DB922] hover:underline">+234 916 027 7148</a></li>
+            <li>Email: <a href="mailto:customercare@savannahedc.com" class="text-white hover:text-[#5DB922]">customercare@savannahedc.com</a></li>
+          </ul>
+        </div>
+      </div>
 
-                <div class="space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800/60">
-                    <a href="staff.html" class="${mobileActiveClass('staff.html')}">Staff Access</a>
-                </div>
-            </div>
-        </nav>
-    `;
+      <div class="border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+          <p>© ${year} Savannah Electricity Distribution Company (Savannah EDC).</p>
+          <p>Regulated by GOSERC & NERC</p>
+        </div>
+      </div>
+    </footer>
+  `;
+}
 
-    const globalFooterHTML = `
-        <footer class="bg-white dark:bg-slate-950 text-slate-500 dark:text-slate-400 py-6 px-4 text-center text-xs border-t border-slate-200 dark:border-slate-900 transition-colors mt-auto relative z-10">
-            <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-                <p>Bauchi Road Adjacent Ministry of Works, Gombe, Gombe State, Nigeria.</p>
-                <p>&copy; 2026 Savannah Electricity Distribution Company Ltd.</p>
-            </div>
-        </footer>
-    `;
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Restore ambient background animation layer
+    injectAmbientBackground();
 
-    // 4. CLEAN AND COMPILE COMPONENT LAYOUT SHELL INSIDE PAGE BODY
-    const body = document.body;
-    
-    // Inject background canvas and headers at the start of the body
-    const headerWrapper = document.createElement("div");
-    headerWrapper.id = "universal-header-container";
-    headerWrapper.innerHTML = ambientCanvasHTML + globalHeaderHTML;
-    body.insertBefore(headerWrapper, body.firstChild);
+    // 2. Render unified header
+    const headerContainer = document.getElementById("site-header");
+    if (headerContainer) {
+        headerContainer.innerHTML = renderHeader();
+    } else {
+        document.body.insertAdjacentHTML("afterbegin", renderHeader());
+    }
 
-    // Inject footer at the absolute bottom of the body
-    const footerWrapper = document.createElement("div");
-    footerWrapper.id = "universal-footer-container";
-    footerWrapper.innerHTML = globalFooterHTML;
-    body.appendChild(footerWrapper);
+    // 3. Render unified footer
+    const footerContainer = document.getElementById("site-footer");
+    if (footerContainer) {
+        footerContainer.innerHTML = renderFooter();
+    } else {
+        document.body.insertAdjacentHTML("beforeend", renderFooter());
+    }
 
-    // 5. INTERACTIVE MOBILE DROPDOWN ARCHITECTURE REGISTER EVENT BINDING
-    const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
-    const mobileMenu = document.getElementById("mobile-menu");
-    
-    if (mobileMenuToggle && mobileMenu) {
-        const closedIcon = mobileMenuToggle.querySelector(".menu-icon-closed");
-        const openIcon = mobileMenuToggle.querySelector(".menu-icon-open");
-        
-        mobileMenuToggle.addEventListener("click", () => {
-            const isMenuCollapsed = mobileMenu.classList.contains("hidden");
-            
-            if (isMenuCollapsed) {
-                mobileMenu.classList.remove("hidden");
-                closedIcon.classList.add("hidden");
-                openIcon.classList.remove("hidden");
-            } else {
-                mobileMenu.classList.add("hidden");
-                closedIcon.classList.remove("hidden");
-                openIcon.classList.add("hidden");
-            }
+    // 4. Bind Dark/Light theme toggle buttons & sync initial icon state
+    syncThemeIcons();
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", handleThemeToggle);
+    });
+
+    // Keep icons synced if theme.js updates the html class externally
+    const observer = new MutationObserver(syncThemeIcons);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
+    // 5. Mobile drawer toggle
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    const mobileDrawer = document.getElementById("mobile-menu-drawer");
+    if (menuBtn && mobileDrawer) {
+        menuBtn.addEventListener("click", () => {
+            const isHidden = mobileDrawer.classList.toggle("hidden");
+            menuBtn.setAttribute("aria-expanded", String(!isHidden));
         });
     }
 });
