@@ -1,255 +1,472 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Offices | Savannah EDC</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Offices &amp; Area Service Centers | Savannah EDC Gombe</title>
+    <meta name="description"
+        content="Find Savannah EDC offices across all 11 Local Government Areas in Gombe State, including our Bauchi Road Headquarters, Kumo, Billiri, Kaltungo, Bajoga, Dukku, Mallam Sidi, Deba, Nafada, Boh, and Talasse." />
+    <link rel="canonical" href="https://savannahedc.com/our-offices.html" />
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Savannah EDC Offices Across Gombe State" />
+    <meta property="og:description"
+        content="Locate your nearest Savannah EDC Area Office across all 11 LGAs in Gombe State with phone lines, WhatsApp support, operating hours, and Google Maps directions." />
+    <meta property="og:url" content="https://savannahedc.com/our-offices.html" />
+    <meta property="og:image" content="assets/brand.png" />
+
+    <!-- Typography & Compiled Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
     <link rel="icon" type="image/png" href="assets/logo.png">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: '#004DC2', secondary: '#5DB922', darkNavy: '#0A1931' },
-                    fontFamily: { sans: ['Montserrat', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="css/app.min.css" />
+
+    <!-- Local SEO Structured Data -->
+    <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CivicStructure",
+    "name": "Savannah EDC Corporate Headquarters & Gombe Metropolis Hub",
+    "url": "https://savannahedc.com/our-offices.html",
+    "telephone": "+234-913-077-8714",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Bauchi Road, Adjacent to Ministry of Works",
+      "addressLocality": "Gombe",
+      "addressRegion": "Gombe State",
+      "addressCountry": "NG"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 10.2897,
+      "longitude": 11.1673
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Saturday",
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ],
+    "department": [
+      {
+        "@type": "LocalBusiness",
+        "name": "Kumo Regional Area Office",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Gombe - Yola Highway, Opposite Kumo Central Secretariat, Kumo",
+          "addressLocality": "Akko",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 10.0481, "longitude": 11.2106 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Billiri Area Office",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Gombe - Yola Road, Near Billiri Local Government Secretariat",
+          "addressLocality": "Billiri",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 9.8655, "longitude": 11.2262 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Kaltungo Area Office",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Yola Road, Kaltungo Town",
+          "addressLocality": "Kaltungo",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 9.8200, "longitude": 11.3087 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Bajoga Area Office",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Potiskum Road, Near Bajoga Main Roundabout, Bajoga",
+          "addressLocality": "Funakaye",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 10.8515, "longitude": 11.4317 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Dukku Area Office",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Darazo - Dukku Road, Dukku Town",
+          "addressLocality": "Dukku",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 10.8238, "longitude": 10.7722 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Mallam Sidi Customer Service Hub",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Bajoga Road, Mallam Sidi Town",
+          "addressLocality": "Kwami",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 10.4683, "longitude": 11.2589 }
+      },
+      {
+        "@type": "LocalBusiness",
+        "name": "Deba & Dadin Kowa Service Hub",
+        "telephone": "+234-913-077-8714",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Biu Road, Deba Town",
+          "addressLocality": "Yamaltu/Deba",
+          "addressRegion": "Gombe State",
+          "addressCountry": "NG"
+        },
+        "geo": { "@type": "GeoCoordinates", "latitude": 10.2119, "longitude": 11.3871 }
+      }
+    ]
+  }
+  </script>
+
     <script src="js/theme.js"></script>
-    <script src="js/layout.js"></script>
+    <script src="js/gombe-data.js"></script>
+    <script src="js/layout.js" defer></script>
+    <div id="page-hero"></div>
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
-    <div id="universal-navbar"></div>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-[#060f1e] text-[#0A1931] dark:text-slate-100 antialiased">
+    <div id="sedc-header"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-4 py-16 w-full space-y-12 flex-grow">
-        <section class="space-y-6">
-            <div class="text-center max-w-2xl mx-auto space-y-2">
-                <span class="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">Operational Presence</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold text-darkNavy dark:text-white">Our Offices</h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Locate our Offices Throughout our Franchise Area</p>
-            </div>
+    <main class="flex-1 relative z-10">
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
+        <!-- 2. Cascading LGA -> Area Office Locator -->
+        <section class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                <div class="sedc-card p-6 sm:p-8 space-y-6">
+                    <div
+                        class="border-b border-slate-200/80 dark:border-white/10 pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span
+                                class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Interactive Office Finder
+                            </span>
+                            <h2
+                                class="text-xl sm:text-2xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                                Locate Your Serving Area Office
+                            </h2>
+                        </div>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                            11 LGAs &middot; 11 Service Hubs
+                        </span>
                     </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Savannah EDC HQ</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Adjacent to Ministry of Works, Bauchi Road, Gombe Town, Gombe State, Nigeria.
-                        </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Step 1: Select LGA -->
+                        <div class="space-y-2">
+                            <label for="lga-select"
+                                class="block text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Step 1 &middot; Select Local Government Area (LGA)
+                            </label>
+                            <div class="relative">
+                                <select id="lga-select"
+                                    class="w-full min-h-[48px] appearance-none rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#0A1931] text-[#0A1931] dark:text-white pl-4 pr-11 py-3 text-base md:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#004DC2]">
+                                    <option value="Akko">Akko</option>
+                                    <option value="Balanga">Balanga</option>
+                                    <option value="Billiri">Billiri</option>
+                                    <option value="Dukku">Dukku</option>
+                                    <option value="Funakaye">Funakaye</option>
+                                    <option value="Gombe" selected>Gombe</option>
+                                    <option value="Kaltungo">Kaltungo</option>
+                                    <option value="Kwami">Kwami</option>
+                                    <option value="Nafada">Nafada</option>
+                                    <option value="Shongom">Shongom</option>
+                                    <option value="Yamaltu/Deba">Yamaltu/Deba</option>
+                                </select>
+                                <svg class="pointer-events-none w-5 h-5 text-slate-500 dark:text-slate-300 absolute right-3.5 top-1/2 -translate-y-1/2"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Select Area Office -->
+                        <div class="space-y-2">
+                            <label for="office-select"
+                                class="block text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Step 2 &middot; Select Area Office / Service Hub
+                            </label>
+                            <div class="relative">
+                                <select id="office-select"
+                                    class="w-full min-h-[48px] appearance-none rounded-xl border border-slate-300 dark:border-white/15 bg-slate-50 dark:bg-[#0A1931] text-[#0A1931] dark:text-white pl-4 pr-11 py-3 text-base md:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#004DC2]">
+                                    <option value="OFF-HQ">Savannah EDC Corporate Headquarters &amp; Gombe Metropolis
+                                        Hub</option>
+                                </select>
+                                <svg class="pointer-events-none w-5 h-5 text-slate-500 dark:text-slate-300 absolute right-3.5 top-1/2 -translate-y-1/2"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+                        </div>
                     </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Gombe Business Unit</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Near Bima Loadge Gombe Town, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Shongo Injection Substation</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Mile 3 Kano Bypass Road Gombe Town, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Tashan Dukku Injection Substation</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Tashan Dukku opp Musaba Hospital Gombe Town, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Tudun Wada Feeder Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Shehu Abubakar Road, Idi Road Gombe Town, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Riyel Feeder Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Hammadu Keffi, Byepass Road Gombe Town, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Riyel Injection Substation</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Byepass New Aqsat School, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Doma A Feeder Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            GCGA, Biu Road, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">BCGA Feeder Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Opposite Quarter Guard, Biu Road Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Billiri Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Near Unity Bank Yola Road, Billiri, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Kumo Injection Substation</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Tashan Magarya Qaurters, Yola Road, Kumo, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Kashere Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Opp. FUK Gate 2, Along Billiri Road Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Kaltungo Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Adjacent Joel Hotel Yola Road Kaltungo, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Dukku Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Tudun Wada Quarters, Dukku, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Darazo Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Near First Bank, Darazo, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Bajoga Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Unguwan Bamalum, Opp. Bajoga Main Market, Funakaye, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Malam Inna Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Opp. Gombe State University, Gombe, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Malam Sidi Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Opp. Central Primary School, Malam Sidi, Market Road, Gombe State, Nigeria.
-                        </p>
-                    </div>
-                </div>
-                <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-start gap-4">
-                    <div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h18v3H3V3z"></path></svg>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white">Ashaka Office</h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                            Near Ashaka Cement, Ashaka, Gombe State, Nigeria.
-                        </p>
+
+                    <!-- Selected Office Detail Card -->
+                    <div id="selected-office-card"
+                        class="rounded-2xl bg-slate-50 dark:bg-[#0A1931] border border-slate-200 dark:border-white/10 p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-2.5">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <span id="detail-lga-badge"
+                                    class="px-3 py-1 rounded-full text-xs font-bold bg-[#004DC2]/15 text-[#004DC2] dark:text-[#5DB922]">
+                                    Gombe LGA
+                                </span>
+                                <span id="detail-id-badge"
+                                    class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300 tabular-nums">
+                                    OFF-HQ
+                                </span>
+                            </div>
+
+                            <h3 id="detail-name"
+                                class="text-xl sm:text-2xl font-extrabold text-[#0A1931] dark:text-white leading-snug">
+                                Savannah EDC Corporate Headquarters &amp; Gombe Metropolis Hub
+                            </h3>
+
+                            <p id="detail-address" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Bauchi Road, Adjacent to Ministry of Works, Gombe, Gombe State
+                            </p>
+
+                            <p id="detail-hours"
+                                class="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                                Mon – Fri: 8:00 AM – 5:00 PM | Cash &amp; Emergency Desk: Sat 9:00 AM – 2:00 PM
+                            </p>
+                        </div>
+
+                        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
+                            <a id="detail-call-link" href="tel:+2349130778714"
+                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl text-sm font-bold text-white bg-[#004DC2] hover:bg-[#003da0] transition-colors tabular-nums">
+                                Call <span id="detail-phone-text" class="ml-1.5">+234 913 077 8714</span>
+                            </a>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <a id="detail-whatsapp-link" href="https://wa.me/2349160277148" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center min-h-[48px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-[#0A1931] bg-[#5DB922] hover:bg-[#4ea31a] transition-colors">
+                                    WhatsApp Desk
+                                </a>
+                                <a id="detail-maps-link"
+                                    href="https://www.google.com/maps/search/?api=1&query=Bauchi+Road+Ministry+of+Works+Gombe+Nigeria"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center min-h-[48px] px-4 py-3 rounded-xl text-xs sm:text-sm font-bold text-[#0A1931] dark:text-white border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+                                    Google Maps &rarr;
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- 3. Full Crawler-Accessible Directory Grid -->
+                <div class="space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                        <div>
+                            <span
+                                class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Complete State Directory
+                            </span>
+                            <h2
+                                class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                                All Gombe State Area Offices &amp; Service Hubs
+                            </h2>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            All 11 Local Government Areas &middot; Gombe State
+                        </p>
+                    </div>
+
+                    <div id="all-offices-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Static Fallback (Hydrated automatically from GOMBE_OFFICES) -->
+                        <article class="sedc-card p-6 flex flex-col justify-between space-y-4">
+                            <div class="space-y-2.5">
+                                <div class="flex items-center justify-between">
+                                    <span
+                                        class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#004DC2]/10 text-[#004DC2] dark:text-[#5DB922]">Gombe
+                                        LGA</span>
+                                    <span class="text-[11px] font-bold text-slate-400 tabular-nums">OFF-HQ</span>
+                                </div>
+                                <h3 class="text-lg font-extrabold text-[#0A1931] dark:text-white leading-snug">
+                                    Savannah EDC Corporate Headquarters &amp; Gombe Metropolis Hub
+                                </h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-300">
+                                    Bauchi Road, Adjacent to Ministry of Works, Gombe, Gombe State
+                                </p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                                    Mon – Fri: 8:00 AM – 5:00 PM | Cash &amp; Emergency Desk: Sat 9:00 AM – 2:00 PM
+                                </p>
+                            </div>
+                            <div
+                                class="pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-3">
+                                <a href="tel:+2349130778714"
+                                    class="text-xs font-bold text-[#004DC2] dark:text-[#5DB922] hover:underline tabular-nums">+234
+                                    913 077 8714</a>
+                                <a href="https://www.google.com/maps/search/?api=1&query=Bauchi+Road+Ministry+of+Works+Gombe+Nigeria"
+                                    target="_blank" rel="noopener noreferrer"
+                                    class="text-xs font-bold text-[#0A1931] dark:text-white hover:underline">Google Maps
+                                    &rarr;</a>
+                            </div>
+                        </article>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
 
-    <div id="universal-footer"></div>
+    <div id="sedc-footer"></div>
+
+    <script>
+        (function () {
+            const offices =
+                (window.SEDC_DATA && Array.isArray(window.SEDC_DATA.GOMBE_OFFICES))
+                    ? window.SEDC_DATA.GOMBE_OFFICES
+                    : (typeof GOMBE_OFFICES !== "undefined" && Array.isArray(GOMBE_OFFICES))
+                        ? GOMBE_OFFICES
+                        : [];
+
+            if (!offices.length) return;
+
+            const lgaSelect = document.getElementById("lga-select");
+            const officeSelect = document.getElementById("office-select");
+            const gridContainer = document.getElementById("all-offices-grid");
+
+            const detailLgaBadge = document.getElementById("detail-lga-badge");
+            const detailIdBadge = document.getElementById("detail-id-badge");
+            const detailName = document.getElementById("detail-name");
+            const detailAddress = document.getElementById("detail-address");
+            const detailHours = document.getElementById("detail-hours");
+            const detailCallLink = document.getElementById("detail-call-link");
+            const detailPhoneText = document.getElementById("detail-phone-text");
+            const detailWhatsappLink = document.getElementById("detail-whatsapp-link");
+            const detailMapsLink = document.getElementById("detail-maps-link");
+
+            function escapeHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function sanitizeTel(phone) {
+                return String(phone || "").replace(/\s+/g, "");
+            }
+
+            function renderDetailCard(office) {
+                if (!office) return;
+                detailLgaBadge.textContent = office.lga + " LGA";
+                detailIdBadge.textContent = office.id;
+                detailName.textContent = office.name;
+                detailAddress.textContent = office.address;
+                detailHours.textContent = office.hours;
+                detailCallLink.href = "tel:" + sanitizeTel(office.phone);
+                detailPhoneText.textContent = office.phone;
+                detailWhatsappLink.href = office.whatsapp || "https://wa.me/2349160277148";
+                detailMapsLink.href = office.mapsUrl;
+            }
+
+            function populateOfficesForLga(lga) {
+                const matches = offices.filter((o) => o.lga === lga);
+                officeSelect.innerHTML = "";
+                matches.forEach((office) => {
+                    const opt = document.createElement("option");
+                    opt.value = office.id;
+                    opt.textContent = office.name;
+                    officeSelect.appendChild(opt);
+                });
+                if (matches.length > 0) {
+                    renderDetailCard(matches[0]);
+                }
+            }
+
+            function renderFullDirectory() {
+                gridContainer.innerHTML = offices
+                    .map(
+                        (office) => `
+            <article class="sedc-card p-6 flex flex-col justify-between space-y-4">
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#004DC2]/10 text-[#004DC2] dark:text-[#5DB922]">
+                    ${escapeHtml(office.lga)} LGA
+                  </span>
+                  <span class="text-[11px] font-bold text-slate-400 tabular-nums">
+                    ${escapeHtml(office.id)}
+                  </span>
+                </div>
+                <h3 class="text-lg font-extrabold text-[#0A1931] dark:text-white leading-snug">
+                  ${escapeHtml(office.name)}
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  ${escapeHtml(office.address)}
+                </p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                  ${escapeHtml(office.hours)}
+                </p>
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                <a href="tel:${escapeHtml(sanitizeTel(office.phone))}" class="text-xs font-bold text-[#004DC2] dark:text-[#5DB922] hover:underline tabular-nums">
+                  ${escapeHtml(office.phone)}
+                </a>
+                <div class="flex items-center gap-3">
+                  <a href="${escapeHtml(office.whatsapp || "https://wa.me/2349160277148")}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#3d8512] dark:text-[#5DB922] hover:underline">
+                    WhatsApp
+                  </a>
+                  <a href="${escapeHtml(office.mapsUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#0A1931] dark:text-white hover:underline">
+                    Google Maps &rarr;
+                  </a>
+                </div>
+              </div>
+            </article>
+          `
+                    )
+                    .join("");
+            }
+
+            lgaSelect.addEventListener("change", (e) => {
+                populateOfficesForLga(e.target.value);
+            });
+
+            officeSelect.addEventListener("change", (e) => {
+                const chosen = offices.find((o) => o.id === e.target.value);
+                renderDetailCard(chosen);
+            });
+
+            populateOfficesForLga(lgaSelect.value);
+            renderFullDirectory();
+        })();
+    </script>
 </body>
+
 </html>

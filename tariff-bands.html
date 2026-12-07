@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="View Savannah EDC service-reflective tariff bands (Band A to Band D) across NMD, MD-1, and MD-2 customer groups, minimum daily supply hours, and estimate monthly bills or token units.">
+    <title>Service-Reflective Tariff Bands (Band A–D) | Savannah EDC</title>
+    <link rel="canonical" href="https://savannahedc.com/tariff-bands.html" />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Service-Reflective Tariff Bands (Band A–D) | Savannah EDC">
+    <meta property="og:description"
+        content="Compare Savannah EDC tariff rates across Band A, Band B, Band C, and Band D for NMD, MD-1, and MD-2 customer classes with an interactive bill and token estimator.">
+    <meta property="og:url" content="https://savannahedc.com/tariff-bands.html">
+    <meta property="og:image" content="https://savannahedc.com/assets/brand.png">
+
+    <link rel="icon" type="image/png" href="assets/logo.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/app.min.css" />
+
+    <!-- FAQPage JSON-LD Schema for Rich Google Search Snippets -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are Savannah EDC's service-reflective tariff bands and customer groups?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Savannah EDC structures tariffs across Band A (Min 20 Hrs), Band B (Min 16 Hrs), Band C (Min 12 Hrs), and Band D (Min 8 Hrs) across three customer groups: NMD, MD-1, and MD-2."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do NMD, MD-1, and MD-2 customer classifications differ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "NMD covers residential and small commercial customers billed per kWh consumed. MD-1 covers medium commercial and industrial customers (typically 45kVA–500kVA), while MD-2 covers heavy industrial and high-voltage customers (typically above 500kVA)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if a feeder does not meet its minimum daily supply hours?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Under service-reflective tariff rules, if a feeder fails to deliver its committed minimum daily supply hours over a consecutive evaluation cycle, billing is reviewed and adjusted in line with GOSERC and NERC regulations."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <script src="js/theme.js"></script>
+    <script src="js/layout.js"></script>
+    <script src="js/gombe-data.js"></script>
+    <div id="page-hero"></div>
+</head>
+
+<body
+    class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
+
+    <main class="relative z-10 flex-grow">
+
+        <!-- Interactive Customer Group Switcher + 4-Band Grid -->
+        <section class="py-14 sm:py-18">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                            Approved Rates by Customer Group
+                        </span>
+                        <h2
+                            class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight mt-1">
+                            Tariff Bands A – D
+                        </h2>
+                    </div>
+
+                    <!-- Customer Group Switcher (NMD / MD-1 / MD-2) -->
+                    <div class="inline-grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 shadow-sm w-full sm:w-auto"
+                        role="tablist" aria-label="Select Customer Group">
+                        <button type="button" id="tab-NMD" onclick="selectCustomerGroup('NMD')"
+                            class="group-tab min-h-[48px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#004DC2] text-white shadow-sm">
+                            NMD
+                        </button>
+                        <button type="button" id="tab-MD1" onclick="selectCustomerGroup('MD1')"
+                            class="group-tab min-h-[48px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white">
+                            MD-1
+                        </button>
+                        <button type="button" id="tab-MD2" onclick="selectCustomerGroup('MD2')"
+                            class="group-tab min-h-[48px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white">
+                            MD-2
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4 Band Cards Grid -->
+                <div id="band-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Customer Group Quick Reference (NMD vs MD-1 vs MD-2) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+                    <div
+                        class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                            NMD • Non-Maximum Demand</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Residential households, small shops, and standard offices billed per kilowatt-hour (kWh)
+                            consumed.
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                            MD-1 • Maximum Demand 1</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Medium commercial enterprises, hotels, clinics, and light industrial loads (typically 45kVA
+                            – 500kVA).
+                        </p>
+                    </div>
+                    <div
+                        class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5 space-y-1.5">
+                        <div class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                            MD-2 • Maximum Demand 2</div>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                            Heavy industrial plants, large institutions, and bulk high-demand consumers (typically above
+                            500kVA).
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Comprehensive Statutory Rate Table (All 3 Groups Visible Together) -->
+        <section class="py-12 sm:py-16 bg-white dark:bg-[#0A1931]/50 border-y border-slate-200/80 dark:border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                        Complete Rate Matrix
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                        Side-by-Side Tariff Schedule (NMD, MD-1 &amp; MD-2)
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300">
+                        Compare minimum daily supply commitments and approved rates across every customer
+                        classification.
+                    </p>
+                </div>
+
+                <div
+                    class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm">
+                    <table class="w-full text-left border-collapse tabular-nums">
+                        <thead>
+                            <tr class="bg-[#0A1931] text-white text-xs uppercase tracking-wider">
+                                <th class="py-4 px-5 font-extrabold">Tariff Band</th>
+                                <th class="py-4 px-5 font-extrabold">Min. Daily Supply</th>
+                                <th class="py-4 px-5 font-extrabold">NMD (₦/kWh)</th>
+                                <th class="py-4 px-5 font-extrabold">MD-1 (₦/kWh)</th>
+                                <th class="py-4 px-5 font-extrabold">MD-2 (₦/kWh)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tariff-matrix-body" class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Monthly Bill & Token Units Estimator -->
+        <section class="py-14 sm:py-18">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div class="space-y-1">
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                            Planning Tool
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                            Monthly Bill &amp; Token Units Estimator
+                        </h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-300">
+                            Estimate monthly charges by kWh consumption or see approximate kWh units for a naira budget.
+                        </p>
+                    </div>
+
+                    <!-- Calculator Mode Switch -->
+                    <div
+                        class="inline-grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                        <button type="button" id="calc-mode-bill" onclick="setCalcMode('bill')"
+                            class="min-h-[44px] px-4 rounded-xl text-xs font-extrabold bg-[#004DC2] text-white transition-all">
+                            kWh → ₦ Bill
+                        </button>
+                        <button type="button" id="calc-mode-units" onclick="setCalcMode('units')"
+                            class="min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition-all">
+                            ₦ Budget → kWh
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <!-- Input Control -->
+                        <div class="lg:col-span-6 space-y-3">
+                            <div class="flex items-center justify-between">
+                                <label id="calc-input-label" for="calcAmountInput"
+                                    class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                                    Monthly Consumption (kWh)
+                                </label>
+                                <span id="calc-active-group-badge"
+                                    class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-[#004DC2]/10 text-[#004DC2] dark:bg-[#5DB922]/15 dark:text-[#5DB922]">
+                                    Group: NMD
+                                </span>
+                            </div>
+
+                            <input type="number" id="calcAmountInput" inputmode="numeric" min="1" step="any" value="1000"
+                                oninput="updateEstimator()"
+                                class="w-full min-h-[48px] bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-base md:text-sm font-extrabold tabular-nums text-[#0A1931] dark:text-white focus:outline-none focus:border-[#004DC2] focus:ring-2 focus:ring-[#004DC2]/25 dark:focus:border-[#5DB922] dark:focus:ring-[#5DB922]/25 transition-colors">
+
+                            <div class="flex flex-wrap gap-2" id="calc-presets">
+                                <button type="button" onclick="setPresetValue(1500)"
+                                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-[#004DC2] hover:text-white transition-colors tabular-nums">1500</button>
+                                <button type="button" onclick="setPresetValue(2000)"
+                                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-[#004DC2] hover:text-white transition-colors tabular-nums">2000</button>
+                                <button type="button" onclick="setPresetValue(2500)"
+                                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-[#004DC2] hover:text-white transition-colors tabular-nums">2500</button>
+                                <button type="button" onclick="setPresetValue(3000)"
+                                    class="min-h-[38px] px-3.5 rounded-lg text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-[#004DC2] hover:text-white transition-colors tabular-nums">3000</button>
+                            </div>
+                        </div>
+
+                        <!-- VAT Option & Group Selector -->
+                        <div class="lg:col-span-6 space-y-3">
+                            <label for="calcGroupSelect"
+                                class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                                Customer Group for Calculation
+                            </label>
+                            <div class="relative">
+                                <select id="calcGroupSelect" onchange="selectCustomerGroup(this.value)"
+                                    class="w-full min-h-[48px] bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 rounded-xl px-4 pr-10 py-3 text-base md:text-sm font-bold text-[#0A1931] dark:text-white appearance-none focus:outline-none focus:border-[#004DC2]">
+                                    <option value="NMD">NMD (Non-Maximum Demand)</option>
+                                    <option value="MD1">MD-1 (Maximum Demand 1)</option>
+                                    <option value="MD2">MD-2 (Maximum Demand 2)</option>
+                                </select>
+                                <svg class="pointer-events-none w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"
+                                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 9l-7 7-7-7" />
+                                </svg>
+                            </div>
+
+                            <label
+                                class="inline-flex items-center gap-2.5 min-h-[40px] cursor-pointer text-xs font-semibold text-slate-600 dark:text-slate-300">
+                                <input type="checkbox" id="includeVatToggle" onchange="updateEstimator()"
+                                    class="w-4 h-4 rounded border-slate-300 text-[#004DC2] focus:ring-[#004DC2]">
+                                <span>Include 7.5% VAT in estimate</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Estimator Output Cards (Band A - D) -->
+                    <div id="estimator-results-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLA Downgrade Protection & Enquiry CTA + FAQs -->
+        <section class="py-12 sm:py-16 bg-white dark:bg-[#0A1931]/50 border-t border-slate-200/80 dark:border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+                <!-- SLA Callout -->
+                <div
+                    class="bg-[#0A1931] text-white rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="space-y-2 max-w-2xl">
+                        <span
+                            class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-[#5DB922]/20 text-[#5DB922]">
+                            GOSERC &amp; NERC Service Commitment
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+                            Minimum Supply Hour SLA &amp; Billing Review
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Tariff bands reflect minimum daily availability commitments (20 hrs for Band A, 16 hrs for
+                            Band B, 12 hrs for Band C, and 8 hrs for Band D). If you have questions about your band
+                            classification or billing, log an enquiry with our team.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-3 shrink-0">
+                        <a href="log-a-complaint.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-extrabold text-xs transition-colors">
+                            Submit Tariff Enquiry →
+                        </a>
+                        <a href="our-offices.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs transition-colors">
+                            Area Offices
+                        </a>
+                    </div>
+                </div>
+
+                <!-- FAQ Accordion -->
+                <div class="max-w-4xl mx-auto space-y-6">
+                    <h2 class="text-2xl font-extrabold text-[#0A1931] dark:text-white text-center tracking-tight">
+                        Tariff Band Frequently Asked Questions
+                    </h2>
+
+                    <div class="space-y-3">
+                        <details open
+                            class="group bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5">
+                            <summary
+                                class="flex items-center justify-between gap-4 cursor-pointer list-none font-extrabold text-sm text-[#0A1931] dark:text-white">
+                                <span>Why do NMD, MD-1, and MD-2 have different rates on Bands B, C, and D?</span>
+                                <span
+                                    class="text-[#004DC2] dark:text-[#5DB922] font-extrabold text-lg group-open:rotate-45 transition-transform">+</span>
+                            </summary>
+                            <p
+                                class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                                Each customer classification reflects distinct load profiles, demand capacities, and
+                                infrastructure requirements regulated under GOSERC and NERC tariff orders.
+                            </p>
+                        </details>
+
+                        <details
+                            class="group bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5">
+                            <summary
+                                class="flex items-center justify-between gap-4 cursor-pointer list-none font-extrabold text-sm text-[#0A1931] dark:text-white">
+                                <span>Why does Band A show ₦209.5/kWh across NMD, MD-1, and MD-2?</span>
+                                <span
+                                    class="text-[#004DC2] dark:text-[#5DB922] font-extrabold text-lg group-open:rotate-45 transition-transform">+</span>
+                            </summary>
+                            <p
+                                class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                                Under the current schedule, Band A (Min 20 Hrs) is set at ₦209.50/kWh across NMD, MD-1,
+                                and MD-2 classifications.
+                            </p>
+                        </details>
+
+                        <details
+                            class="group bg-slate-50 dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-5">
+                            <summary
+                                class="flex items-center justify-between gap-4 cursor-pointer list-none font-extrabold text-sm text-[#0A1931] dark:text-white">
+                                <span>How can I verify my assigned tariff band?</span>
+                                <span
+                                    class="text-[#004DC2] dark:text-[#5DB922] font-extrabold text-lg group-open:rotate-45 transition-transform">+</span>
+                            </summary>
+                            <p
+                                class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-3 pt-3 border-t border-slate-200 dark:border-slate-800">
+                                Check your latest electricity vending receipt or postpaid billing statement, or reach
+                                out via <a href="contact-us.html"
+                                    class="font-bold text-[#004DC2] dark:text-[#5DB922] underline">Contact Us</a> or any
+                                <a href="our-offices.html"
+                                    class="font-bold text-[#004DC2] dark:text-[#5DB922] underline">Area Office</a>.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <div id="universal-footer"></div>
+
+    <script>
+        let activeGroup = "NMD";
+        let calcMode = "bill";
+
+        function formatRate(val) {
+            const num = Number(val);
+            return Number.isInteger(num) ? num.toFixed(1) : num.toFixed(2).replace(/0$/, "");
+        }
+
+        function formatCurrency(val) {
+            return "₦" + Number(val).toLocaleString("en-NG", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+        }
+
+        function selectCustomerGroup(groupKey) {
+            activeGroup = groupKey;
+
+            document.querySelectorAll(".group-tab").forEach(btn => {
+                const isSelected = btn.id === "tab-" + groupKey;
+                btn.className = isSelected
+                    ? "group-tab min-h-[48px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-extrabold transition-all bg-[#004DC2] text-white shadow-sm"
+                    : "group-tab min-h-[48px] px-4 sm:px-5 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white";
+            });
+
+            const selectEl = document.getElementById("calcGroupSelect");
+            if (selectEl && selectEl.value !== groupKey) {
+                selectEl.value = groupKey;
+            }
+
+            const badgeEl = document.getElementById("calc-active-group-badge");
+            if (badgeEl) {
+                badgeEl.textContent = "Group: " + (groupKey === "MD1" ? "MD-1" : groupKey === "MD2" ? "MD-2" : "NMD");
+            }
+
+            renderBandCards();
+            updateEstimator();
+        }
+
+        function renderBandCards() {
+            const bands = (window.SEDC_DATA && window.SEDC_DATA.TARIFF_BANDS) || [];
+            const grid = document.getElementById("band-cards-grid");
+
+            grid.innerHTML = bands.map(b => {
+                const selectedRate = b.rates[activeGroup];
+                return `
+                    <div class="bg-white dark:bg-slate-900/80 border border-slate-200/90 dark:border-slate-800 ${b.accentBorder} rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-extrabold border ${b.badgeBg}">
+                                    ${b.label}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-slate-100 dark:bg-slate-800 text-[#0A1931] dark:text-slate-200 tabular-nums">
+                                    ${b.minHoursLabel}
+                                </span>
+                            </div>
+
+                            <div class="tabular-nums pt-1">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                                    ${activeGroup === "MD1" ? "MD-1" : activeGroup === "MD2" ? "MD-2" : "NMD"} Rate
+                                </div>
+                                <div class="text-3xl font-extrabold text-[#0A1931] dark:text-white mt-0.5">
+                                    ₦${formatRate(selectedRate)}<span class="text-sm font-bold text-slate-500 dark:text-slate-400">/kWh</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- All 3 Customer Group Rates Visible Together -->
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 grid grid-cols-3 gap-2 text-center tabular-nums">
+                            <div class="p-2 rounded-xl ${activeGroup === 'NMD' ? 'bg-[#004DC2]/10 dark:bg-[#5DB922]/15 ring-1 ring-[#004DC2]/30 dark:ring-[#5DB922]/30' : 'bg-slate-50 dark:bg-slate-950'}">
+                                <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">NMD</div>
+                                <div class="text-xs font-extrabold text-[#0A1931] dark:text-white mt-0.5">₦${formatRate(b.rates.NMD)}</div>
+                            </div>
+                            <div class="p-2 rounded-xl ${activeGroup === 'MD1' ? 'bg-[#004DC2]/10 dark:bg-[#5DB922]/15 ring-1 ring-[#004DC2]/30 dark:ring-[#5DB922]/30' : 'bg-slate-50 dark:bg-slate-950'}">
+                                <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">MD-1</div>
+                                <div class="text-xs font-extrabold text-[#0A1931] dark:text-white mt-0.5">₦${formatRate(b.rates.MD1)}</div>
+                            </div>
+                            <div class="p-2 rounded-xl ${activeGroup === 'MD2' ? 'bg-[#004DC2]/10 dark:bg-[#5DB922]/15 ring-1 ring-[#004DC2]/30 dark:ring-[#5DB922]/30' : 'bg-slate-50 dark:bg-slate-950'}">
+                                <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">MD-2</div>
+                                <div class="text-xs font-extrabold text-[#0A1931] dark:text-white mt-0.5">₦${formatRate(b.rates.MD2)}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderTariffMatrix() {
+            const bands = (window.SEDC_DATA && window.SEDC_DATA.TARIFF_BANDS) || [];
+            const tbody = document.getElementById("tariff-matrix-body");
+
+            tbody.innerHTML = bands.map(b => `
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="py-4 px-5 font-extrabold text-[#0A1931] dark:text-white">
+                        <span class="inline-block px-3 py-1 rounded-lg text-xs font-extrabold border ${b.badgeBg}">${b.label}</span>
+                    </td>
+                    <td class="py-4 px-5 font-bold text-slate-700 dark:text-slate-200">${b.minHoursLabel}</td>
+                    <td class="py-4 px-5 font-extrabold text-[#0A1931] dark:text-white">₦${formatRate(b.rates.NMD)}/kWh</td>
+                    <td class="py-4 px-5 font-extrabold text-[#0A1931] dark:text-white">₦${formatRate(b.rates.MD1)}/kWh</td>
+                    <td class="py-4 px-5 font-extrabold text-[#0A1931] dark:text-white">₦${formatRate(b.rates.MD2)}/kWh</td>
+                </tr>
+            `).join("");
+        }
+
+        function setCalcMode(mode) {
+            calcMode = mode;
+            const billBtn = document.getElementById("calc-mode-bill");
+            const unitsBtn = document.getElementById("calc-mode-units");
+            const label = document.getElementById("calc-input-label");
+            const input = document.getElementById("calcAmountInput");
+
+            if (mode === "bill") {
+                billBtn.className = "min-h-[44px] px-4 rounded-xl text-xs font-extrabold bg-[#004DC2] text-white transition-all";
+                unitsBtn.className = "min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition-all";
+                label.textContent = "Monthly Consumption (kWh)";
+                input.value = "250";
+            } else {
+                unitsBtn.className = "min-h-[44px] px-4 rounded-xl text-xs font-extrabold bg-[#004DC2] text-white transition-all";
+                billBtn.className = "min-h-[44px] px-4 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 transition-all";
+                label.textContent = "Payment / Token Budget (₦)";
+                input.value = "1000";
+            }
+            updateEstimator();
+        }
+
+        function setPresetValue(val) {
+            document.getElementById("calcAmountInput").value = val;
+            updateEstimator();
+        }
+
+        function updateEstimator() {
+            const bands = (window.SEDC_DATA && window.SEDC_DATA.TARIFF_BANDS) || [];
+            const rawVal = parseFloat(document.getElementById("calcAmountInput").value);
+            const amount = isNaN(rawVal) || rawVal < 0 ? 0 : rawVal;
+            const includeVat = document.getElementById("includeVatToggle").checked;
+            const vatMultiplier = includeVat ? 1.075 : 1;
+
+            const grid = document.getElementById("estimator-results-grid");
+            grid.innerHTML = bands.map(b => {
+                const effectiveRate = b.rates[activeGroup] * vatMultiplier;
+                let primaryOutput = "";
+                let subOutput = "";
+
+                if (calcMode === "bill") {
+                    primaryOutput = formatCurrency(amount * effectiveRate);
+                    subOutput = `${amount.toLocaleString()} kWh @ ₦${formatRate(b.rates[activeGroup])}/kWh${includeVat ? " + VAT" : ""}`;
+                } else {
+                    const estUnits = effectiveRate > 0 ? amount / effectiveRate : 0;
+                    primaryOutput = estUnits.toFixed(1) + " kWh";
+                    subOutput = `For ${formatCurrency(amount)} @ ₦${formatRate(b.rates[activeGroup])}/kWh${includeVat ? " + VAT" : ""}`;
+                }
+
+                return `
+                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5 tabular-nums">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-extrabold text-[#0A1931] dark:text-white">${b.label}</span>
+                            <span class="font-bold text-slate-500 dark:text-slate-400">${b.minHoursLabel}</span>
+                        </div>
+                        <div class="text-xl font-extrabold text-[#004DC2] dark:text-[#5DB922]">
+                            ${primaryOutput}
+                        </div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400">
+                            ${subOutput}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderBandCards();
+            renderTariffMatrix();
+            updateEstimator();
+        });
+    </script>
+</body>
+
+</html>

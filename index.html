@@ -2,11 +2,13 @@
 <html lang="en" class="light">
 
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Savannah EDC | Official Portal</title>
     <meta name="description"
         content="Official portal for Savannah Electricity Distribution Company (Savannah EDC). Apply for a prepaid meter, pay electricity bills, check Gombe tariff bands, or log a fault online." />
     <meta name="keywords"
-        content="Savannah EDC, Gombe electricity, prepaid meter Gombe, pay electricity bill Gombe, Savannah EDC tariff bands, GOSERC, NERC" />
+        content="Savannah EDC, Gombe electricity, prepaid meter Gombe, pay electricity bill Gombe, Savannah EDC tariff bands, GOSERC" />
     <link rel="canonical" href="https://savannahedc.com/" />
 
     <!-- Open Graph / WhatsApp & Social Sharing Preview -->
@@ -16,14 +18,14 @@
     <meta property="og:description"
         content="Apply for a prepaid meter, check feeder tariff bands, pay bills, and get 24/7 customer support across Gombe State." />
     <meta property="og:url" content="https://savannahedc.com/" />
-    <meta property="og:image" content="https://savannahedc.com/assets/brand.png" />
+    <meta property="og:image" content="https://savannahedc.com/assets/logo.png" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Savannah EDC | Gombe State Power Utility" />
     <meta name="twitter:description"
         content="Apply for a meter, pay electricity bills, and log faults online with Savannah EDC." />
-    <meta name="twitter:image" content="https://savannahedc.com/assets/brand.png" />
+    <meta name="twitter:image" content="https://savannahedc.com/assets/logo.png" />
 
     <!-- Google Structured Data (ElectricUtility Schema) -->
     <script type="application/ld+json">
@@ -33,10 +35,10 @@
         "name": "Savannah Electricity Distribution Company",
         "alternateName": "Savannah EDC",
         "url": "https://savannahedc.com/",
-        "logo": "https://savannahedc.com/assets/brand.png",
+        "logo": "https://savannahedc.com/assets/logo.png",
         "description": "Licensed electricity distribution utility serving homes, businesses, and industries across Gombe State, Nigeria.",
         "telephone": "+234-913-077-8714",
-        "email": "customercare@savannahedc.com",
+        "email": "customer.service@savannahedc.com",
         "address": {
         "@type": "PostalAddress",
         "streetAddress": "Bauchi Road, Adjacent to Ministry of Works",
@@ -64,22 +66,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class', // Enables dark mode switching
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#004DC2',
-                        secondary: '#5DB922',
-                        darkNavy: '#0A1931'
-                    },
-                    fontFamily: { sans: ['Montserrat', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
-
     <script src="js/theme.js"></script>
     <script src="js/layout.js"></script>
 </head>
@@ -88,107 +74,247 @@
     class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
     <main class="relative z-10">
-        <!-- 1. Kaduna-Inspired Split Hero -->
-        <section
-            class="bg-gradient-to-br from-[#0A1931] via-[#0A1931] to-[#004DC2] text-white py-14 sm:py-20 lg:py-24 border-b border-white/10">
-            <div
-                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Left Column: Bold Value Proposition -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div
-                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-[#5DB922]">
-                        <span class="w-2 h-2 rounded-full bg-[#5DB922]"></span>
-                        Official Utility Portal • Gombe State
-                    </div>
+        <!-- 1. Hero -->
+        <section id="sedc-hero" class="relative overflow-hidden border-b border-slate-200/20 bg-[#071629] text-white">
 
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15]">
-                        Reliable Power Distribution for Every Home & Enterprise in Gombe.
-                    </h1>
+            <!-- 3 Crossfading Background Photo Layers -->
+            <div data-hero-bg="0"
+                class="hero-bg absolute inset-0 bg-cover bg-center opacity-45 transition-opacity duration-700"
+                style="background-image: url('assets/hero-grid.jpg');"></div>
+            <div data-hero-bg="1"
+                class="hero-bg absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"
+                style="background-image: url('assets/hero-metering.png');"></div>
+            <div data-hero-bg="2"
+                class="hero-bg absolute inset-0 bg-cover bg-center opacity-0 transition-opacity duration-700"
+                style="background-image: url('assets/hero-support.png');"></div>
 
-                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                        Apply for a prepaid meter, report power faults with instant ticket tracking, verify GOSERC/NERC
-                        tariff bands, or locate your nearest Savannah EDC area office.
-                    </p>
+            <!-- Harmonized Navy-Blue to Teal-Green Gradient Wash (lets photo shine through) -->
+            <div class="absolute inset-0 bg-gradient-to-r from-[#071629]/90 via-[#0b2c38]/65 to-[#081d33]/75"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#071629]/85 via-transparent to-[#071629]/40"></div>
 
-                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
-                        <a href="get-a-meter.html"
-                            class="inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-extrabold text-sm shadow-lg transition-colors">
-                            Apply for a Meter
-                        </a>
-                        <a href="log-a-complaint.html"
-                            class="inline-flex items-center justify-center min-h-[50px] px-7 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/25 text-white font-bold text-sm transition-colors">
-                            Log a Fault / Complaint
-                        </a>
-                    </div>
-                </div>
+            <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+                <div class="grid items-center gap-10 lg:grid-cols-12">
 
-                <!-- Right Column: Quick-Access Self-Service Card -->
-                <div class="lg:col-span-5">
-                    <div
-                        class="bg-white dark:bg-[#0A1931] text-[#0A1931] dark:text-white rounded-2xl p-6 sm:p-7 shadow-2xl border border-white/20 space-y-5">
-                        <div
-                            class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
-                            <div>
-                                <h2 class="text-lg font-extrabold tracking-tight">Customer Quick Desk</h2>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Direct digital services
-                                    across Gombe State</p>
+                    <!-- Left Column: 3-Slide Interactive Content -->
+                    <div class="lg:col-span-7">
+
+                        <!-- SLIDE 01: Grid & Coverage -->
+                        <div data-hero-slide="0" class="hero-slide transition-opacity duration-300">
+                            <div
+                                class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-[#092338]/75 px-3.5 py-1 text-xs font-medium text-teal-100 backdrop-blur-sm">
+                                <span class="h-2 w-2 rounded-full bg-[#5cc427]"></span>
+                                <span>Official Utility Portal • Gombe State</span>
                             </div>
-                            <span
-                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922]">
-                                24/7 Active
-                            </span>
+                            <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                                Reliable Power Distribution for <span class="text-[#68d338]">Every Home &amp;
+                                    Enterprise.</span>
+                            </h1>
+                            <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-100/90 sm:text-base">
+                                Energizing all 11 Local Government Areas of Gombe State with transparent service
+                                delivery, modern distribution infrastructure, and responsive customer support.
+                            </p>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="get-a-meter.html"
+                                    class="rounded-xl bg-[#5cc427] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-[#6ed838]">
+                                    Apply for a Meter &rarr;
+                                </a>
+                                <a href="log-a-complaint.html"
+                                    class="rounded-xl border border-white/25 bg-[#092338]/65 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15">
+                                    Log a Fault / Complaint
+                                </a>
+                            </div>
                         </div>
 
-                        <div class="space-y-3">
-                            <a href="get-a-meter.html"
-                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
-                                <div>
-                                    <div
-                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
-                                        New Meter Request</div>
-                                    <div class="text-xs text-slate-500 dark:text-slate-400">Residential, commercial & MD
-                                        premises</div>
-                                </div>
-                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
-                            </a>
+                        <!-- SLIDE 02: Smart Prepaid Metering -->
+                        <div data-hero-slide="1" class="hero-slide hidden transition-opacity duration-300">
+                            <div
+                                class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-[#092338]/75 px-3.5 py-1 text-xs font-medium text-teal-100 backdrop-blur-sm">
+                                <span class="h-2 w-2 rounded-full bg-[#5cc427]"></span>
+                                <span>Smart Metering (MAP) • GOSERC Compliant</span>
+                            </div>
+                            <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                                Smart Prepaid Metering for <span class="text-[#68d338]">Total Control.</span>
+                            </h1>
+                            <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-100/90 sm:text-base">
+                                Eliminate estimated billing with certified prepaid meters. Track your daily consumption
+                                clearly and review approved Band A–D tariff rates anytime.
+                            </p>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="get-a-meter.html"
+                                    class="rounded-xl bg-[#5cc427] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-[#6ed838]">
+                                    Request Prepaid Meter &rarr;
+                                </a>
+                                <a href="tariff-bands.html"
+                                    class="rounded-xl border border-white/25 bg-[#092338]/65 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15">
+                                    View Tariff Bands
+                                </a>
+                            </div>
+                        </div>
 
-                            <a href="tariff-bands.html"
-                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
-                                <div>
-                                    <div
-                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
-                                        Tariff Bands (Band A–E)</div>
-                                    <div class="text-xs text-slate-500 dark:text-slate-400">Approved ₦/kWh rates & daily
-                                        supply hours</div>
-                                </div>
-                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
-                            </a>
+                        <!-- SLIDE 03: Digital Support & Area Offices -->
+                        <div data-hero-slide="2" class="hero-slide hidden transition-opacity duration-300">
+                            <div
+                                class="mb-4 inline-flex items-center gap-2 rounded-full border border-teal-300/25 bg-[#092338]/75 px-3.5 py-1 text-xs font-medium text-teal-100 backdrop-blur-sm">
+                                <span class="h-2 w-2 rounded-full bg-[#5cc427]"></span>
+                                <span>24/7 Customer Care • Area Offices</span>
+                            </div>
+                            <h1 class="text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                                Direct Digital Support &amp; <span class="text-[#68d338]">Local Area Offices.</span>
+                            </h1>
+                            <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-100/90 sm:text-base">
+                                Update your KYC customer profile, locate approved e-payment channels, or connect
+                                directly with our Gombe customer resolution teams.
+                            </p>
+                            <div class="mt-7 flex flex-wrap gap-3">
+                                <a href="customer-data.html"
+                                    class="rounded-xl bg-[#5cc427] px-5 py-3 text-sm font-bold text-slate-950 shadow-lg shadow-black/20 transition hover:bg-[#6ed838]">
+                                    Update KYC Data &rarr;
+                                </a>
+                                <a href="our-offices.html"
+                                    class="rounded-xl border border-white/25 bg-[#092338]/65 px-5 py-3 text-sm font-semibold text-white backdrop-blur-sm transition hover:bg-white/15">
+                                    Find Nearest Office
+                                </a>
+                            </div>
+                        </div>
 
-                            <a href="e-payment-channels.html"
-                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
-                                <div>
-                                    <div
-                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
-                                        Authorized Payment Channels</div>
-                                    <div class="text-xs text-slate-500 dark:text-slate-400">Approved banks, fintech apps
-                                        & cash offices</div>
-                                </div>
-                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
-                            </a>
+                        <!-- Key Metrics Strip -->
+                        <div class="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/15 pt-5">
+                            <div>
+                                <p class="text-xl font-extrabold text-white sm:text-2xl">11 LGAs</p>
+                                <p class="text-xs text-teal-100/80">Gombe Coverage</p>
+                            </div>
+                            <div>
+                                <p class="text-xl font-extrabold text-white sm:text-2xl">Band A–D</p>
+                                <p class="text-xs text-teal-100/80">GOSERC Tariffs</p>
+                            </div>
+                            <div>
+                                <p class="text-xl font-extrabold text-white sm:text-2xl">24 / 7</p>
+                                <p class="text-xs text-teal-100/80">Customer Desk</p>
+                            </div>
+                        </div>
 
-                            <a href="our-offices.html"
-                                class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] bg-slate-50/70 dark:bg-white/[0.03] transition-colors group">
-                                <div>
-                                    <div
-                                        class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922]">
-                                        Find an Area Office</div>
-                                    <div class="text-xs text-slate-500 dark:text-slate-400">Gombe Town, Billiri, Kumo,
-                                        Bajoga, Dukku & Kaltungo</div>
-                                </div>
-                                <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">→</span>
-                            </a>
+                        <!-- Numbered Slide Controls (01 / 02 / 03 + Prev/Next) -->
+                        <div
+                            class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4">
+                            <div class="flex items-center gap-5 text-xs font-semibold">
+                                <button type="button" data-hero-tab="0"
+                                    class="hero-tab border-b-2 border-[#5cc427] pb-1.5 text-white transition">
+                                    01 Grid
+                                </button>
+                                <button type="button" data-hero-tab="1"
+                                    class="hero-tab border-b-2 border-transparent pb-1.5 text-slate-300 transition hover:text-white">
+                                    02 Metering
+                                </button>
+                                <button type="button" data-hero-tab="2"
+                                    class="hero-tab border-b-2 border-transparent pb-1.5 text-slate-300 transition hover:text-white">
+                                    03 Support
+                                </button>
+                            </div>
+
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="hero-prev" aria-label="Previous slide"
+                                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-[#092338]/70 text-slate-100 backdrop-blur-sm transition hover:bg-white/15">
+                                    &lsaquo;
+                                </button>
+                                <button type="button" id="hero-next" aria-label="Next slide"
+                                    class="flex h-8 w-8 items-center justify-center rounded-lg border border-white/20 bg-[#092338]/70 text-slate-100 backdrop-blur-sm transition hover:bg-white/15">
+                                    &rsaquo;
+                                </button>
+                            </div>
                         </div>
                     </div>
+
+                    <!-- Right Column: Customer Quick Desk Card (Harmonized Navy-Teal Surface) -->
+                    <div class="lg:col-span-5">
+                        <div
+                            class="rounded-2xl border border-slate-200/90 bg-white/95 p-6 text-slate-900 shadow-2xl backdrop-blur-md dark:border-teal-300/15 dark:bg-[#091d30]/90 dark:text-white">
+                            <div
+                                class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                                <div>
+                                    <h2 class="text-lg font-extrabold tracking-tight">Customer Quick Desk</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Direct digital
+                                        self-service
+                                    </p>
+                                </div>
+                                <span
+                                    class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922]">
+                                    24/7 Active
+                                </span>
+                            </div>
+
+                            <div class="space-y-3">
+                                <a href="get-a-meter.html"
+                                    class="group flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                                    <div>
+                                        <div
+                                            class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                            Apply for a Prepaid Meter
+                                        </div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Residential, commercial
+                                            &amp; MD premises</div>
+                                    </div>
+                                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">&rarr;</span>
+                                </a>
+
+                                <a href="customer-data.html"
+                                    class="group flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                                    <div>
+                                        <div
+                                            class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                            Update Customer Data (KYC)
+                                        </div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Register or update
+                                            account
+                                            records &amp; ID</div>
+                                    </div>
+                                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">&rarr;</span>
+                                </a>
+
+                                <a href="tariff-bands.html"
+                                    class="group flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                                    <div>
+                                        <div
+                                            class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                            Check Tariff Bands (A&ndash;D)
+                                        </div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Approved &#8358;/kWh
+                                            rates
+                                            &amp; supply hours</div>
+                                    </div>
+                                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">&rarr;</span>
+                                </a>
+
+                                <a href="e-payment-channels.html"
+                                    class="group flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                                    <div>
+                                        <div
+                                            class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                            E-Payment Channels
+                                        </div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Approved banks, USSD
+                                            &amp;
+                                            online vendors</div>
+                                    </div>
+                                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">&rarr;</span>
+                                </a>
+
+                                <a href="our-offices.html"
+                                    class="group flex items-center justify-between p-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-slate-50 dark:hover:bg-white/5 transition-all">
+                                    <div>
+                                        <div
+                                            class="font-bold text-sm group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
+                                            Find Nearest Area Office
+                                        </div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400">Gombe Town, Billiri,
+                                            Kumo,
+                                            Bajoga &amp; more</div>
+                                    </div>
+                                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold">&rarr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
@@ -196,39 +322,51 @@
         <!-- 2. Elevated 4-Card Service Matrix -->
         <section class="py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-                <div class="max-w-2xl">
+                <div class="max-w-2xl space-y-2">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
                         Customer Self-Service
                     </span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight mt-1">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
                         Everything You Need to Manage Your Supply
                     </h2>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Card 1: Get a Meter -->
                     <a href="get-a-meter.html" class="sedc-card p-6 flex flex-col justify-between group">
                         <div class="space-y-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
-                                ⚡
+                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
                             </div>
                             <h3
                                 class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
                                 Get a Meter
                             </h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Submit your meter application online with your NEMSA wiring certificate and get an
-                                instant reference number.
+                                Submit your meter application online with your NEMSA wiring certificate and premise
+                                details.
                             </p>
                         </div>
-                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Start Application →</div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">
+                            Start Application &rarr;
+                        </div>
                     </a>
 
+                    <!-- Card 2: Log a Complaint -->
                     <a href="log-a-complaint.html" class="sedc-card p-6 flex flex-col justify-between group">
                         <div class="space-y-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
-                                🛠️
+                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 9v2m0 4h.01M10.29 3.86l-7.5 13A1 1 0 003.65 18h16.7a1 1 0 00.86-1.5l-7.5-13a1 1 0 00-1.72 0z" />
+                                </svg>
                             </div>
                             <h3
                                 class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
@@ -236,46 +374,62 @@
                             </h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                                 Report feeder outages, transformer faults, billing discrepancies, or meter errors
-                                directly to technical dispatch.
+                                directly to dispatch.
                             </p>
                         </div>
-                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Report an Issue →</div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">
+                            Report an Issue &rarr;
+                        </div>
                     </a>
 
+                    <!-- Card 3: Tariff Bands & Rates -->
                     <a href="tariff-bands.html" class="sedc-card p-6 flex flex-col justify-between group">
                         <div class="space-y-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
-                                📊
+                                class="w-12 h-12 rounded-xl bg-[#004DC2]/10 dark:bg-[#004DC2]/25 text-[#004DC2] dark:text-[#5DB922] flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                                </svg>
                             </div>
                             <h3
                                 class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
-                                Tariff Bands & Rates
+                                Tariff Bands &amp; Rates
                             </h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Check current Band A to Band E energy rates per kWh and committed daily hours of
-                                electricity supply.
+                                Check current Band A to Band D energy rates per kWh and committed daily hours of supply.
                             </p>
                         </div>
-                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">View Tariff Table →</div>
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">
+                            View Tariff &rarr;
+                        </div>
                     </a>
 
+                    <!-- Card 4: Our Offices -->
                     <a href="our-offices.html" class="sedc-card p-6 flex flex-col justify-between group">
                         <div class="space-y-4">
                             <div
-                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center font-extrabold text-lg">
-                                📍
+                                class="w-12 h-12 rounded-xl bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922] flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg>
                             </div>
                             <h3
                                 class="text-lg font-extrabold text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] transition-colors">
                                 Our Offices
                             </h3>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Visit our Bauchi Road headquarters in Gombe or any of our regional customer service hubs
-                                across the state.
+                                Visit our Bauchi Road headquarters in Gombe or any of our regional customer service
+                                centers.
                             </p>
                         </div>
-                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">Locate Nearest Office →
+                        <div class="pt-5 text-xs font-bold text-[#004DC2] dark:text-[#5DB922]">
+                            Locate an Office &rarr;
                         </div>
                     </a>
                 </div>
@@ -285,29 +439,29 @@
         <!-- 3. About Savannah EDC & Gombe Franchise Banner -->
         <section class="py-14 bg-white dark:bg-[#0A1931]/50 border-y border-slate-200/80 dark:border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-8 space-y-4">
+                <div class="lg:col-span-8 space-y-3">
                     <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
-                        About Savannah EDC • A Subsidiary of JED
+                        About Savannah EDC &middot; A Subsidiary of JED
                     </span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
                         Dedicated to Modernizing Power Across Gombe State
                     </h2>
                     <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
                         Operating under GOSERC and NEMSA regulatory oversight, Savannah EDC manages distribution
-                        infrastructure across Gombe Town, Billiri, Kumo, Bajoga, Dukku, Kaltungo, and surrounding
-                        communities—backed by our central Optima+ smart grid telemetry platform.
+                        infrastructure across all 11 Local Government Areas of Gombe State with Optima+ smart grid
+                        telemetry and transparent customer service.
                     </p>
                 </div>
                 <div class="lg:col-span-4 flex lg:justify-end">
                     <a href="who-we-are.html"
-                        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] text-white font-bold text-sm transition-colors">
-                        Read Our Full Profile →
+                        class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#004DC2] hover:bg-[#003da0] transition-colors shadow-sm">
+                        Read Our Full Profile &rarr;
                     </a>
                 </div>
             </div>
         </section>
 
-        <!-- 4. Fixed Side-by-Side Contact & Support Channels -->
+        <!-- 4. Side-by-Side Contact & Support Channels -->
         <section class="py-16 sm:py-20">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -322,17 +476,17 @@
                                 Need Assistance With Your Account?
                             </h2>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Send an inquiry directly to our Gombe Customer Experience team or visit our headquarters
-                                at Bauchi Road, Adjacent to Ministry of Works, Gombe.
+                                Send an inquiry directly to our Gombe Customer Experience team or call our 24/7 support
+                                line for billing, metering, or supply assistance.
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-3">
                             <a href="contact-us.html"
-                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] text-white font-bold text-sm transition-colors">
+                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl text-sm font-bold text-white bg-[#004DC2] hover:bg-[#003da0] transition-colors">
                                 Send Us a Message
                             </a>
                             <a href="tel:+2349130778714"
-                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl border border-slate-300 dark:border-white/15 font-bold text-sm text-[#0A1931] dark:text-white hover:border-[#004DC2] tabular-nums transition-colors">
+                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl text-sm font-bold text-[#0A1931] dark:text-white border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors tabular-nums">
                                 Call +234 913 077 8714
                             </a>
                         </div>
@@ -348,17 +502,17 @@
                                 Chat Directly With Customer Care
                             </h2>
                             <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                                Connect with a live Savannah EDC support agent on WhatsApp for quick billing
-                                clarifications, feeder status checks, or ticket follow-ups.
+                                Connect with a live Savannah EDC support agent on WhatsApp for quick billing checks,
+                                fault updates, or meter guidance.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3">
                             <a href="https://wa.me/2349160277148" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#5DB922] hover:bg-[#4ea11b] text-[#0A1931] font-extrabold text-sm transition-colors">
+                                class="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl text-sm font-bold text-[#0A1931] bg-[#5DB922] hover:bg-[#4ea31a] transition-colors">
                                 Open WhatsApp Support
                             </a>
-                            <a href="mailto:customercare@savannahedc.com"
-                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl border border-slate-300 dark:border-white/15 font-bold text-sm text-[#0A1931] dark:text-white hover:border-[#004DC2] transition-colors">
+                            <a href="mailto:customer.service@savannahedc.com"
+                                class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl text-sm font-bold text-[#0A1931] dark:text-white border border-slate-300 dark:border-white/20 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
                                 Email Support
                             </a>
                         </div>
@@ -367,7 +521,60 @@
             </div>
         </section>
     </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const slides = document.querySelectorAll(".hero-slide");
+            const backgrounds = document.querySelectorAll(".hero-bg");
+            const tabs = document.querySelectorAll(".hero-tab");
+            if (!slides.length) return;
 
+            let current = 0;
+
+            const showSlide = (idx) => {
+                current = (idx + slides.length) % slides.length;
+
+                // Switch text slide
+                slides.forEach((slide, i) => {
+                    slide.classList.toggle("hidden", i !== current);
+                });
+
+                // Crossfade background picture
+                backgrounds.forEach((bg, i) => {
+                    const isActive = i === current;
+                    bg.classList.toggle("opacity-45", isActive);
+                    bg.classList.toggle("opacity-0", !isActive);
+                });
+
+                // Update active tab indicator
+                tabs.forEach((tab, i) => {
+                    const isActive = i === current;
+                    tab.classList.toggle("border-[#5cc427]", isActive);
+                    tab.classList.toggle("text-white", isActive);
+                    tab.classList.toggle("border-transparent", !isActive);
+                    tab.classList.toggle("text-slate-300", !isActive);
+                });
+            };
+
+            tabs.forEach((tab, i) => {
+                tab.addEventListener("click", () => showSlide(i));
+            });
+
+            document.getElementById("hero-prev")?.addEventListener("click", () => {
+                showSlide(current - 1);
+            });
+
+            document.getElementById("hero-next")?.addEventListener("click", () => {
+                showSlide(current + 1);
+            });
+
+            let timer = setInterval(() => showSlide(current + 1), 7000);
+            const hero = document.getElementById("sedc-hero");
+            hero?.addEventListener("mouseenter", () => clearInterval(timer));
+            hero?.addEventListener("mouseleave", () => {
+                timer = setInterval(() => showSlide(current + 1), 7000);
+            });
+        });
+    </script>
 </body>
 
 </html>

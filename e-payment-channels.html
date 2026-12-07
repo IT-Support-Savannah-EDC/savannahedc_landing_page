@@ -1,111 +1,422 @@
 <!DOCTYPE html>
 <html lang="en" class="light">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>E-Payment Channels | Savannah EDC</title>
+    <meta name="description"
+        content="Buy Savannah EDC prepaid electricity tokens or pay postpaid bills in Gombe State. Enter your meter or account number to auto-copy and pay safely via authorized partners.">
+    <title>Pay Electricity Bill &amp; Buy Prepaid Token in Gombe | Savannah EDC</title>
+    <link rel="canonical" href="https://savannahedc.com/e-payment-channels.html" />
+
+    <!-- Open Graph / Social Meta -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Pay Electricity Bill & Buy Prepaid Token | Savannah EDC">
+    <meta property="og:description"
+        content="Official Savannah EDC payment router for Gombe State. Auto-copy your meter or account number and pay securely via BuyPower, OPay, VTpass, PalmPay, or Bank USSD.">
+    <meta property="og:url" content="https://savannahedc.com/e-payment-channels.html">
+    <meta property="og:image" content="https://savannahedc.com/assets/brand.png">
 
     <link rel="icon" type="image/png" href="assets/logo.png">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: '#004DC2', secondary: '#5DB922', darkNavy: '#0A1931' },
-                    fontFamily: { sans: ['Montserrat', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/app.min.css" />
+
     <script src="js/theme.js"></script>
     <script src="js/layout.js"></script>
+    <script src="js/gombe-data.js"></script>
+    <div id="page-hero"></div>
 </head>
-<body class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
+
+<body
+    class="bg-[#F8FAFC] dark:bg-[#050C18] text-slate-900 dark:text-slate-100 min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
 
     <div id="universal-navbar"></div>
 
-    <main class="relative z-10 max-w-4xl mx-auto px-4 py-16 w-full space-y-12 flex-grow">
-        <section class="space-y-6 center">
-            <div class="text-center max-w-3xl mx-auto space-y-2">
-                <span class="text-xs font-bold tracking-widest text-primary dark:text-secondary uppercase">Payment Gateways</span>
-                <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight text-darkNavy dark:text-white">
-                    E-Payment Channels
-                </h1>
-                <p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Note that some payment channels/platforms may still display JED Plc</p>
+    <!-- Floating Copy Confirmation Toast -->
+    <div id="copy-toast"
+        class="fixed bottom-20 md:bottom-8 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#0A1931] text-white border border-[#5DB922]/50 shadow-2xl max-w-md w-[92%] sm:w-auto transition-all">
+        <span
+            class="w-6 h-6 rounded-full bg-[#5DB922] text-[#0A1931] flex items-center justify-center font-extrabold text-xs shrink-0">✓</span>
+        <div class="text-xs leading-snug">
+            <p id="copy-toast-title" class="font-extrabold text-[#5DB922]">Meter Number Copied!</p>
+            <p id="copy-toast-desc" class="text-slate-200 mt-0.5">Paste it on the partner checkout page.</p>
+        </div>
+    </div>
+
+    <main class="relative z-10 flex-grow">
+        <!-- High-Contrast Split Hero + Quick-Pay Launcher -->
+        <section
+            class="bg-gradient-to-br from-[#0A1931] via-[#0A1931] to-[#004DC2] text-white py-14 sm:py-20 border-b border-white/10">
+            <div
+                class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+                <!-- Left: Hero Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div
+                        class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold tracking-wide text-[#5DB922]">
+                        <span class="w-2 h-2 rounded-full bg-[#5DB922]"></span>
+                        Official Collection Channels • Gombe State
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Buy Prepaid Tokens &amp; Pay Bills in Seconds.
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+                        Enter your Savannah EDC meter or account number once—we’ll automatically copy it to your
+                        clipboard and route you straight to our authorized collection partners.
+                    </p>
+
+                    <div class="grid grid-cols-3 gap-3 pt-2 tabular-nums">
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+                            <div class="text-lg sm:text-xl font-extrabold text-[#5DB922]">24/7</div>
+                            <div class="text-[11px] text-slate-200 mt-0.5">Instant Vending</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+                            <div class="text-lg sm:text-xl font-extrabold text-white">20-Digit</div>
+                            <div class="text-[11px] text-slate-200 mt-0.5">STS Standard Token</div>
+                        </div>
+                        <div class="bg-white/10 border border-white/15 rounded-xl p-3.5">
+                            <div class="text-lg sm:text-xl font-extrabold text-white">100%</div>
+                            <div class="text-[11px] text-slate-200 mt-0.5">Verified Partners</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Smart Quick-Pay Card -->
+                <div class="lg:col-span-6">
+                    <div
+                        class="bg-white dark:bg-[#0A1931] text-[#0A1931] dark:text-white rounded-3xl p-6 sm:p-8 shadow-2xl border border-white/20 space-y-6">
+
+                        <div
+                            class="flex items-center justify-between border-b border-slate-100 dark:border-white/10 pb-4">
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-extrabold tracking-tight">Quick-Pay Token &amp; Bill
+                                    Router</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Step 1: Choose account type
+                                    &amp; enter your number</p>
+                            </div>
+                            <span
+                                class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#5DB922]/15 text-[#3d8512] dark:text-[#5DB922]">
+                                Zero Fee Router
+                            </span>
+                        </div>
+
+                        <!-- Prepaid / Postpaid Toggle -->
+                        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200/80 dark:border-white/10"
+                            role="tablist">
+                            <button type="button" id="btn-mode-prepaid" onclick="setPaymentMode('Prepaid')"
+                                class="min-h-[48px] rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#004DC2] text-white shadow-sm">
+                                Prepaid Meter Token
+                            </button>
+                            <button type="button" id="btn-mode-postpaid" onclick="setPaymentMode('Postpaid')"
+                                class="min-h-[48px] rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white">
+                                Postpaid Bill Payment
+                            </button>
+                        </div>
+
+                        <!-- Meter / Account Input -->
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <label id="meter-input-label" for="quickMeterInput"
+                                    class="block text-xs font-bold text-slate-700 dark:text-slate-300">
+                                    11-Digit Prepaid Meter Number
+                                </label>
+                                <span id="digit-counter" class="text-[11px] font-bold tabular-nums text-slate-400">0 /
+                                    11 digits</span>
+                            </div>
+
+                            <div class="relative flex items-center">
+                                <input type="text" id="quickMeterInput" inputmode="numeric" maxlength="16"
+                                    placeholder="e.g. 04123456789" oninput="handleMeterInput(this)"
+                                    class="w-full min-h-[52px] bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-white/15 rounded-xl pl-4 pr-24 py-3 text-base md:text-sm font-extrabold tracking-wider tabular-nums text-[#0A1931] dark:text-white focus:outline-none focus:border-[#004DC2] focus:ring-2 focus:ring-[#004DC2]/25 dark:focus:border-[#5DB922] dark:focus:ring-[#5DB922]/25 transition-colors">
+
+                                <button type="button" onclick="copyCurrentMeterOnly()"
+                                    class="absolute right-2 min-h-[38px] px-3 rounded-lg bg-[#004DC2]/10 hover:bg-[#004DC2]/20 dark:bg-[#5DB922]/15 dark:hover:bg-[#5DB922]/25 text-[#004DC2] dark:text-[#5DB922] text-xs font-extrabold transition">
+                                    Copy
+                                </button>
+                            </div>
+
+                            <p id="meter-helper-text" class="text-[11px] text-slate-500 dark:text-slate-400">
+                                Tapping any partner below will auto-copy your meter number so you can paste it
+                                immediately at checkout.
+                            </p>
+                        </div>
+
+                        <!-- Step 2: Quick Partner Launch Buttons -->
+                        <div class="space-y-2.5">
+                            <div class="text-xs font-bold text-slate-700 dark:text-slate-300">
+                                Step 2: Tap an Authorized Partner to Proceed
+                            </div>
+                            <div id="hero-partner-buttons" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                <!-- Populated cleanly via JS -->
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        </section>
 
-                <!--Payment Channels Cards-->
+        <!-- Full Authorized Channels Directory -->
+        <section class="py-16 sm:py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
 
-                <a href="https://buypower.ng" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/buypower-icon.png" alt="Buy Power Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            Buy Power
-                        </h4>
+                <div class="max-w-2xl space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                        Approved Collection Partners
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A1931] dark:text-white tracking-tight">
+                        All Authorized Payment Channels
+                    </h2>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        On partner platforms that list regional distribution companies, select <strong
+                            class="text-[#0A1931] dark:text-white">Jos / Savannah Electricity Distribution
+                            (JED)</strong> to credit your Gombe State meter or account.
+                    </p>
+                </div>
+
+                <div id="partners-directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- USSD & Bank Transfer Guide Card -->
+                <div id="ussd-guide"
+                    class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+                    <div
+                        class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div>
+                            <span
+                                class="text-xs font-extrabold uppercase tracking-wider text-[#004DC2] dark:text-[#5DB922]">
+                                Bank Mobile Apps &amp; USSD
+                            </span>
+                            <h3 class="text-xl font-extrabold text-[#0A1931] dark:text-white mt-1">
+                                Paying via Nigerian Commercial Banks
+                            </h3>
+                        </div>
+                        <a href="our-offices.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-5 py-2.5 rounded-xl border border-slate-300 dark:border-white/15 text-xs font-bold text-[#0A1931] dark:text-white hover:border-[#004DC2] transition-colors">
+                            Prefer Cash? Find a Cash Office →
+                        </a>
                     </div>
-                </a>
-                <a href="https://quickteller.com/" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/quickteller-icon.png" alt="QuickTeller Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            QuickTeller
-                        </h4>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <div class="font-extrabold text-sm text-[#0A1931] dark:text-white">1. Open Bill Payments
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Log into your bank app
+                                (GTWorld, AccessMore, Zenith, FirstMobile, UBA) and select <strong>Pay Bills /
+                                    Utilities</strong>.</p>
+                        </div>
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <div class="font-extrabold text-sm text-[#0A1931] dark:text-white">2. Select Biller</div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Choose <strong>Jos Electricity
+                                    Distribution (JED / Savannah EDC)</strong> and pick Prepaid or Postpaid.</p>
+                        </div>
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <div class="font-extrabold text-sm text-[#0A1931] dark:text-white">3. Verify Customer Name
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Paste your meter/account
+                                number and confirm your registered name and Gombe address before authorizing.</p>
+                        </div>
+                        <div
+                            class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-1">
+                            <div class="font-extrabold text-sm text-[#0A1931] dark:text-white">4. Load 20-Digit Token
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Enter the 20-digit STS token
+                                on your Customer Interface Unit (CIU) keypad and press the green/enter button.</p>
+                        </div>
                     </div>
-                </a>
-                <a href="https://www.opayweb.com/" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/opay-icon.png" alt="Opay Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            Opay
-                        </h4>
+                </div>
+
+                <!-- Fraud Protection & Token Troubleshooting Strip -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-amber-500/10 border border-amber-500/30 rounded-2xl p-6 flex items-start gap-4">
+                        <div
+                            class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-700 dark:text-amber-400 flex items-center justify-center font-extrabold shrink-0">
+                            !
+                        </div>
+                        <div class="space-y-1.5">
+                            <h3 class="font-extrabold text-base text-[#0A1931] dark:text-white">Anti-Fraud Payment
+                                Notice</h3>
+                            <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                                Never transfer electricity bill or prepaid token payments to any individual’s personal
+                                bank account. Only pay through approved digital partners listed above or official
+                                Savannah EDC cash offices with an electronic receipt.
+                            </p>
+                        </div>
                     </div>
-                </a>
-                <a href="https://gtbank.com/" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/gtbank-icon.jpeg" alt="GT Bank Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            GT Bank
-                        </h4>
+
+                    <div
+                        class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <h3 class="font-extrabold text-base text-[#0A1931] dark:text-white">Debited Without
+                                Receiving a Token?</h3>
+                            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                                Log a <strong>Token &amp; Vending</strong> ticket with your transaction receipt to get
+                                your unremitted or ungenerated token resolved fast.
+                            </p>
+                        </div>
+                        <a href="log-a-complaint.html"
+                            class="inline-flex items-center justify-center min-h-[48px] px-5 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] text-white font-bold text-xs shrink-0 transition-colors">
+                            Report Vending Issue →
+                        </a>
                     </div>
-                </a>
-                <a href="https://ibank.ubagroup.com/obng/AuthenticationController?FORMSGROUP_ID__=AuthenticationFG&__START_TRAN_FLAG__=Y&FG_BUTTONS__=LOAD&ACTION.LOAD=Y&AuthenticationFG.LOGIN_FLAG=1&BANK_ID=NG" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/uba-icon.png" alt="GT Bank Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            United Bank for Africa (UBA)
-                        </h4>
-                    </div>
-                </a>
-                <a href="https://ibank.zenithbank.com/InternetBanking/login" target="_blank" rel="noopener noreferrer" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex items-center gap-4 hover:border-primary dark:hover:border-secondary hover:shadow-md transition-all group">
-                    <img src="assets/zenithbank-icon.png" alt="Zenith Bank Logo" class="w-12 h-12 rounded-xl object-contain bg-slate-50 dark:bg-slate-800 p-1.5 flex-shrink-0 transition-transform group-hover:scale-105">
-                    <div class="min-w-0">
-                        <h4 class="font-bold text-base text-darkNavy dark:text-white group-hover:text-primary dark:group-hover:text-secondary transition-colors truncate">
-                            Zenith Bank
-                        </h4>
-                    </div>
-                </a>
+                </div>
+
             </div>
         </section>
     </main>
 
     <div id="universal-footer"></div>
-</body>
-</html>
-                        </h4>
-                    </div>
-                </a>
-            </div>
-        </section>
-    </main>
 
-    <div id="universal-footer"></div>
+    <script>
+        let currentPaymentMode = "Prepaid";
+        let toastTimeout = null;
+
+        function setPaymentMode(mode) {
+            currentPaymentMode = mode;
+            const prepaidBtn = document.getElementById("btn-mode-prepaid");
+            const postpaidBtn = document.getElementById("btn-mode-postpaid");
+            const label = document.getElementById("meter-input-label");
+            const input = document.getElementById("quickMeterInput");
+
+            if (mode === "Prepaid") {
+                prepaidBtn.className = "min-h-[48px] rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#004DC2] text-white shadow-sm";
+                postpaidBtn.className = "min-h-[48px] rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white";
+                label.textContent = "11-Digit Prepaid Meter Number";
+                input.placeholder = "e.g. 04123456789";
+            } else {
+                postpaidBtn.className = "min-h-[48px] rounded-xl font-extrabold text-xs sm:text-sm transition-all bg-[#004DC2] text-white shadow-sm";
+                prepaidBtn.className = "min-h-[48px] rounded-xl font-bold text-xs sm:text-sm transition-all text-slate-600 dark:text-slate-300 hover:text-[#0A1931] dark:hover:text-white";
+                label.textContent = "Postpaid Customer Account Number";
+                input.placeholder = "e.g. 1029384756";
+            }
+            handleMeterInput(input);
+        }
+
+        function handleMeterInput(inputEl) {
+            inputEl.value = inputEl.value.replace(/[^0-9]/g, "");
+            const len = inputEl.value.length;
+            const counter = document.getElementById("digit-counter");
+            if (currentPaymentMode === "Prepaid") {
+                counter.textContent = `${len} / 11 digits`;
+                counter.className = len === 11
+                    ? "text-[11px] font-extrabold tabular-nums text-[#5DB922]"
+                    : "text-[11px] font-bold tabular-nums text-slate-400";
+            } else {
+                counter.textContent = `${len} digits`;
+                counter.className = len >= 8
+                    ? "text-[11px] font-extrabold tabular-nums text-[#5DB922]"
+                    : "text-[11px] font-bold tabular-nums text-slate-400";
+            }
+        }
+
+        function showToast(title, desc) {
+            const toast = document.getElementById("copy-toast");
+            document.getElementById("copy-toast-title").textContent = title;
+            document.getElementById("copy-toast-desc").textContent = desc;
+            toast.classList.remove("hidden");
+            toast.classList.add("flex");
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("hidden");
+                toast.classList.remove("flex");
+            }, 4500);
+        }
+
+        async function copyTextSafe(text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        async function copyCurrentMeterOnly() {
+            const val = document.getElementById("quickMeterInput").value.trim();
+            if (!val) {
+                document.getElementById("quickMeterInput").focus();
+                showToast("Enter a Number First", `Type your ${currentPaymentMode.toLowerCase()} number above to copy it.`);
+                return;
+            }
+            await copyTextSafe(val);
+            showToast(`${currentPaymentMode} Number Copied!`, `${val} is ready to paste on any payment app.`);
+        }
+
+        async function launchPartner(partnerId) {
+            const partners = (window.SEDC_DATA && window.SEDC_DATA.PAYMENT_PARTNERS) || [];
+            const partner = partners.find(p => p.id === partnerId);
+            if (!partner) return;
+
+            const meterVal = document.getElementById("quickMeterInput").value.trim();
+            if (meterVal) {
+                await copyTextSafe(meterVal);
+                showToast(
+                    `${currentPaymentMode} Number Copied (${meterVal})`,
+                    `Opening ${partner.name} — paste your number and select Jos/Savannah EDC.`
+                );
+            } else {
+                showToast(
+                    `Opening ${partner.name}`,
+                    `Tip: Enter your ${currentPaymentMode.toLowerCase()} number first next time to auto-copy it.`
+                );
+            }
+
+            if (partner.isUssd) {
+                document.getElementById("ussd-guide").scrollIntoView({ behavior: "smooth" });
+            } else {
+                window.open(partner.url, "_blank", "noopener,noreferrer");
+            }
+        }
+
+        function renderPaymentPartners() {
+            const partners = (window.SEDC_DATA && window.SEDC_DATA.PAYMENT_PARTNERS) || [];
+            const heroContainer = document.getElementById("hero-partner-buttons");
+            const gridContainer = document.getElementById("partners-directory-grid");
+
+            heroContainer.innerHTML = partners.map(p => `
+                <button type="button" onclick="launchPartner('${p.id}')"
+                    class="min-h-[48px] px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/[0.04] hover:border-[#004DC2] dark:hover:border-[#5DB922] hover:bg-[#004DC2]/5 text-left transition-all flex items-center justify-between gap-2 group">
+                    <span class="font-extrabold text-xs text-[#0A1931] dark:text-white group-hover:text-[#004DC2] dark:group-hover:text-[#5DB922] truncate">
+                        ${p.name.replace(" Web & App", "").replace(" App & Web", "").replace("Nigerian Bank Apps & USSD", "Bank / USSD")}
+                    </span>
+                    <span class="text-[#004DC2] dark:text-[#5DB922] font-bold text-xs shrink-0">↗</span>
+                </button>
+            `).join("");
+
+            gridContainer.innerHTML = partners.map(p => `
+                <div class="bg-white dark:bg-slate-900/75 border border-slate-200/90 dark:border-slate-800 rounded-2xl p-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-[#004DC2]/10 text-[#004DC2] dark:bg-[#5DB922]/15 dark:text-[#5DB922]">
+                                ${p.badge}
+                            </span>
+                            <div class="flex gap-1.5">
+                                ${p.supports.map(s => `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${s}</span>`).join("")}
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-extrabold text-[#0A1931] dark:text-white">${p.name}</h3>
+                        <p class="text-xs font-semibold text-[#004DC2] dark:text-[#5DB922]">${p.tagline}</p>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${p.instructions}</p>
+                    </div>
+
+                    <button type="button" onclick="launchPartner('${p.id}')"
+                        class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[#004DC2] hover:bg-[#003b96] dark:bg-[#5DB922] dark:hover:bg-[#4ea11b] text-white dark:text-[#0A1931] font-extrabold text-xs transition-colors flex items-center justify-center gap-2">
+                        <span>${p.isUssd ? "View Bank & USSD Steps" : "Copy Number & Open " + p.name.split(" ")[0]}</span>
+                        <span>${p.isUssd ? "↓" : "↗"}</span>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        document.addEventListener("DOMContentLoaded", renderPaymentPartners);
+    </script>
 </body>
+
 </html>
