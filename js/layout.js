@@ -990,20 +990,22 @@ function startLightningSwarmOptionA() {
 }
 
 function mountVantaNetInstance() {
-  if (!window.VANTA || !window.VANTA.NET) return;
-
   const host = document.getElementById("sedc-vanta-bg");
-  if (!host) return;
+  if (!host || !window.VANTA || !window.VANTA.NET) return;
 
   if (vantaNetInstance && typeof vantaNetInstance.destroy === "function") {
-    vantaNetInstance.destroy();
+    try {
+      vantaNetInstance.destroy();
+    } catch (_) { }
     vantaNetInstance = null;
   }
 
   const dark = isDarkModeActive();
+  host.style.opacity = dark ? "0.55" : "0.45";
 
   vantaNetInstance = window.VANTA.NET({
     el: host,
+    THREE: window.THREE,
     mouseControls: true,
     touchControls: true,
     gyroControls: false,
@@ -1013,7 +1015,7 @@ function mountVantaNetInstance() {
     scaleMobile: 1.0,
     color: dark ? 0x62c828 : 0x2e9e14,
     backgroundColor: dark ? 0x0b1220 : 0xf8fafc,
-    backgroundAlpha: 0.0,
+    backgroundAlpha: 0.35,
     points: 9,
     maxDistance: 20,
     spacing: 18,
@@ -1024,12 +1026,14 @@ function mountVantaNetInstance() {
 function startVantaNetOptionB() {
   stopOptionA();
 
-  if (!document.getElementById("sedc-vanta-bg")) {
-    const host = document.createElement("div");
+  let host = document.getElementById("sedc-vanta-bg");
+  if (!host) {
+    host = document.createElement("div");
     host.id = "sedc-vanta-bg";
     host.setAttribute("aria-hidden", "true");
-    host.className =
-      "pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-0 transition-opacity duration-700 dark:opacity-55";
+    host.className = "pointer-events-none fixed inset-0 z-0 h-full w-full";
+    host.style.opacity = "0";
+    host.style.transition = "opacity 700ms ease";
     document.body.prepend(host);
   }
 
@@ -1038,35 +1042,28 @@ function startVantaNetOptionB() {
       const existing = document.querySelector(`script[src="${src}"]`);
       if (existing) {
         if (existing.dataset.loaded === "true") return resolve();
-        existing.addEventListener("load", resolve, { once: true });
-        existing.addEventListener("error", reject, { once: true });
+        existing.addEventListener("load", () => resolve(), { once: true });
+        existing.addEventListener("error", () => reject(new Error(`Failed to load ${src}`)), { once: true });
         return;
       }
       const s = document.createElement("script");
       s.src = src;
-      s.async = true;
+      s.async = false;
+      s.crossOrigin = "anonymous";
       s.dataset.loaded = "false";
       s.onload = () => {
         s.dataset.loaded = "true";
         resolve();
       };
-      s.onerror = reject;
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
       document.head.appendChild(s);
     });
 
   loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js")
     .then(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.net.min.js"))
     .then(() => {
-      if (currentBgMode !== "B") return; // User/timer already moved back to A
+      if (currentBgMode !== "B") return;
       mountVantaNetInstance();
-
-      const host = document.getElementById("sedc-vanta-bg");
-      if (host) {
-        requestAnimationFrame(() => {
-          host.classList.remove("opacity-0");
-          host.classList.add("opacity-45");
-        });
-      }
 
       if (!vantaThemeObserver) {
         vantaThemeObserver = new MutationObserver(() => {
@@ -1079,7 +1076,7 @@ function startVantaNetOptionB() {
       }
     })
     .catch((err) => {
-      console.warn("Vanta NET failed to load, staying on Option A:", err);
+      console.warn("Vanta NET unavailable, falling back to Option A:", err);
       currentBgMode = "A";
       startLightningSwarmOptionA();
     });
