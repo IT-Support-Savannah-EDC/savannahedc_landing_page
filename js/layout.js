@@ -378,7 +378,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 6. Initialize SEDC AI Widget
   initSedcAiWidget();
-  initSedcAiButtonAnimations();
 });
 
 function initSedcAiWidget() {
